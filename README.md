@@ -4,7 +4,6 @@ While the new site is finished, the domain shows a holding page, and only two pi
 
 - `/meadow/` — Meadow, built from `Mariaareadne1/meadow-interactive`
 - `/pond/` — Pond, built from `Mariaareadne1/pond-interactive`
-- `/audacity/` — The Audacity Project's page, kept as it was
 
 Every other address (the bare domain, old links, typos) shows the same "coming soon" page
 (`index.html` and `404.html` are identical). The old site is untouched on `main`.
