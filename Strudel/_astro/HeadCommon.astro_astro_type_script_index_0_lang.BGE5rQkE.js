@@ -1,0 +1,1 @@
+import{i as t,c as i}from"./index.Bnu_zpnv.js";import"./index.D6uYfNv8.js";import"./index.BkVHEEvt.js";import"./_commonjsHelpers.BosuxZz1.js";t(i.get().theme);const e=()=>{document.documentElement.style.setProperty("--app-height",`${window.innerHeight-1}px`)};typeof window<"u"&&(window.addEventListener("resize",e),e());

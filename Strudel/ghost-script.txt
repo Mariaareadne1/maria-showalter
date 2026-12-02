@@ -1,5 +1,5 @@
 // The set script: what the ghost suggests, in order. One entry per line.
-// Each Tab adds ONE piece: the part between two periods, like .lpf(slider(500,100,2000)).
+// Type the first letter of a piece (the part between two periods, like .lpf(slider(500,100,2000))), then Enter adds it.
 // Edit this file and reload the page. Blank lines and lines starting with // are ignored.
 
 setcpm(122/4)
