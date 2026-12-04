@@ -4,7 +4,7 @@ While the new site is finished, the domain shows a holding page, and only three 
 
 - `/meadow/` — Meadow, built from `Mariaareadne1/meadow-interactive`
 - `/pond/` — Pond, built from `Mariaareadne1/pond-interactive`
-- `/handheld/` — Handheld, the play edition of `Mariaareadne1/pocket-study` (a static Next.js export)
+- `/game-console/` — Game Console, the play edition of `Mariaareadne1/pocket-study` (a static Next.js export)
 
 Every other address (the bare domain, old links, typos) shows the same "coming soon" page
 (`index.html` and `404.html` are identical). The old site is untouched on `main`.
