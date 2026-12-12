@@ -3,33 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6f2ea" />
-    <meta name="description" content="Maria Showalter — design engineer and developer. A new site is coming soon; Meadow, Pond and Game Console are open now." />
-    <title>Maria Showalter — coming soon</title>
-    <link rel="preload" href="/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/soon.css" />
+    <meta name="robots" content="noindex" />
+    <title>Not found — Maria Showalter</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <style>
+      :root { color-scheme: light dark; --paper: #fbfbf8; --ink: #20271a; --ink-2: #5a6150; }
+      @media (prefers-color-scheme: dark) { :root { --paper: #1c1e1b; --ink: #ecebe4; --ink-2: #a9ab9f; } }
+      html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+      body { font: 400 15px/1.6 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; display: grid; place-items: center; min-height: 100vh; padding: 24px; box-sizing: border-box; }
+      main { max-width: 44ch; }
+      p { margin: 0 0 12px; color: var(--ink-2); }
+      h1 { margin: 0 0 16px; font-weight: 500; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; }
+      a { color: var(--ink); text-underline-offset: 5px; }
+      nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
+    </style>
   </head>
   <body>
-    <header class="mast">
-      <span class="name">Maria Showalter</span>
-      <span class="rule" aria-hidden="true"></span>
-      <span class="state">Coming soon</span>
-    </header>
-    <main class="sheet">
-      <i class="reg" aria-hidden="true"></i>
-      <h1>A new site is on its way.</h1>
-      <p class="roles"><span>design engineer.</span><span>developer.</span></p>
-      <section class="open" aria-labelledby="open-title">
-        <h2 id="open-title">Open now</h2>
-        <ul>
-          <li><a href="/meadow/"><span class="no" aria-hidden="true">01</span><span class="what">Meadow</span><span class="line">Draw a sheep.</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-          <li><a href="/pond/"><span class="no" aria-hidden="true">02</span><span class="what">Pond</span><span class="line">Draw a fish.</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-          <li><a href="/game-console/"><span class="no" aria-hidden="true">03</span><span class="what">Game Console</span><span class="line">Play a game.</span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-        </ul>
-      </section>
+    <main>
+      <p>Maria Showalter</p>
+      <h1>Nothing here</h1>
+      <p>This page has moved or never existed.</p>
+      <nav aria-label="Pages">
+        <a href="/">Home</a>
+        <a href="/playground/">Playground</a>
+        <a href="/art/">Making</a>
+        <a href="/about/">About</a>
+      </nav>
     </main>
-    <footer class="foot">
-      <a href="https://x.com/AreadneMaria">X</a>
-    </footer>
   </body>
 </html>

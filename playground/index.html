@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-page="playground">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3efe6" />
+    <meta name="description" content="Small interactive worlds and studies by Maria Showalter." />
+    <title>Playground — Maria Showalter</title>
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" crossorigin src="../assets/playground-BNfWjdDl.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/main-DYZP9MRY.js">
+    <link rel="modulepreload" crossorigin href="../assets/art-nav-dXf0D6PF.js">
+    <link rel="stylesheet" crossorigin href="../assets/main-BM2tyl6K.css">
+    <link rel="stylesheet" crossorigin href="../assets/art-nav-S_2rd9x8.css">
+  </head>
+  <body>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <header class="masthead" data-fade>
+        <a class="masthead-mark home" href="../" aria-label="Maria Showalter, home"><span class="mark-full" aria-hidden="true">Maria Showalter</span><span class="mark-short" aria-hidden="true">MS</span></a>
+        <span class="masthead-rule" aria-hidden="true"></span>
+        <nav class="topnav" aria-label="Primary">
+          <a href="../work/"><span class="nav-no" aria-hidden="true">01</span>Work</a>
+          <a href="../playground/" aria-current="page"><span class="nav-no" aria-hidden="true">02</span>Playground</a>
+          <a href="../art/"><span class="nav-no" aria-hidden="true">03</span>Making</a>
+          <a href="../about/"><span class="nav-no" aria-hidden="true">04</span>About</a>
+        </nav>
+      </header>
+    <main class="sub">
+      <div class="page">
+        <header class="sub-head">
+          <p class="kicker" data-rise style="--i:0">Playground</p>
+          <h1 data-rise style="--i:1">Small worlds to play with</h1>
+          <p class="sub-lede" data-rise style="--i:2">Interactive studies I make to learn how things feel on a screen: meadows, tides and skies you can touch, light studies, and instruments. Each one opens in its own window.</p>
+        </header>
+        <div class="art-layout sheet-first">
+          <!-- The same side panel as the Making page (src/ui/side-panel.css, art-nav.ts): the kinds run down
+               the page one after another and the panel marks the one you are reading. Two to a row; a kind
+               with an odd number leads with one card across the full width. Pieces with a clip in media/play/
+               play it on hover; cards with a post on X open it and keep a demo link. -->
+          <nav class="art-nav" aria-label="Playground">
+            <ul>
+              <li><a href="#worlds" aria-current="true"><span class="art-nav-label">Worlds</span><span class="art-nav-n">7</span></a></li>
+              <li><a href="#objects"><span class="art-nav-label">Objects</span><span class="art-nav-n">3</span></a></li>
+              <li><a href="#light"><span class="art-nav-label">Light</span><span class="art-nav-n">3</span></a></li>
+              <li><a href="#sound"><span class="art-nav-label">Sound &amp; touch</span><span class="art-nav-n">3</span></a></li>
+            </ul>
+          </nav>
+          <div class="art-panels">
+            <section class="art-panel" id="worlds" aria-labelledby="worlds-title" tabindex="-1">
+              <header class="chapter"><h2 id="worlds-title">Worlds</h2></header>
+              <p class="play-intro">Places you can touch: draw a sheep, a fish, the wind.</p>
+              <ul class="field">
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="https://x.com/AreadneMaria/status/2114898325451444419" aria-label="Meadow, the video on X"><figure class="project-media" data-demo><img src="../media/play/meadow.webp" alt="" width="960" height="600" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/meadow.mp4" aria-hidden="true"></video></figure><span class="name">Meadow</span></a><p class="exp-meta"><span class="kind">World &middot; Video on X</span><a class="demo" href="https://meadow-interactive.vercel.app" aria-label="Open the Meadow demo">Open demo <span aria-hidden="true">&nearr;</span></a></p></li>
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="https://x.com/AreadneMaria/status/2115090786979299550" aria-label="Pond, the video on X"><figure class="project-media" data-demo><img src="../media/play/pond.webp" alt="" width="960" height="600" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/pond.mp4" aria-hidden="true"></video></figure><span class="name">Pond</span></a><p class="exp-meta"><span class="kind">World &middot; Video on X</span><a class="demo" href="https://pond-interactive.vercel.app" aria-label="Open the Pond demo">Open demo <span aria-hidden="true">&nearr;</span></a></p></li>
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="https://tide-interactive.vercel.app"><figure class="project-media" data-demo><img src="../media/play/tide.webp" alt="" width="960" height="600" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/tide.mp4" aria-hidden="true"></video></figure><span class="name">Tide</span></a><p class="exp-meta"><span class="kind">World</span></p></li>
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="https://wind-study.vercel.app"><figure class="project-media" data-demo><img src="../media/play/wind-study.webp" alt="" width="960" height="600" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/wind-study.mp4" aria-hidden="true"></video></figure><span class="name">Wind Study</span></a><p class="exp-meta"><span class="kind">World</span></p></li>
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="https://x.com/AreadneMaria/status/2122756211028144267" aria-label="Somewhere Else, the video on X"><figure class="project-media" data-demo><img src="../media/play/somewhere-else.webp" alt="" width="960" height="600" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/somewhere-else.mp4" aria-hidden="true"></video></figure><span class="name">Somewhere Else</span></a><p class="exp-meta"><span class="kind">World &middot; Video on X</span><a class="demo" href="https://somewhere-else-six.vercel.app" aria-label="Open the Somewhere Else demo">Open demo <span aria-hidden="true">&nearr;</span></a></p></li>
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="https://x.com/AreadneMaria/status/2114859334677254291" aria-label="Sky Study, the video on X"><figure class="project-media" data-demo><img src="../media/play/sky-study.webp" alt="" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/sky-study.mp4" aria-hidden="true"></video></figure><span class="name">Sky Study</span></a><p class="exp-meta"><span class="kind">World &middot; Video on X</span><a class="demo" href="https://github.com/Mariaareadne1/sky-study" aria-label="Sky Study, the code on GitHub">Code <span aria-hidden="true">&nearr;</span></a></p></li>
+                <li class="pebble" data-kind="worlds"><a class="exp-main" href="../"><figure class="project-media"><img src="../media/play/living-material.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">Living Material</span></a><p class="exp-meta"><span class="kind">World</span></p></li>
+              </ul>
+            </section>
+            <section class="art-panel" id="objects" aria-labelledby="objects-title" tabindex="-1">
+              <header class="chapter"><h2 id="objects-title">Objects</h2></header>
+              <p class="play-intro">Small machines to pick up and play with.</p>
+              <ul class="field">
+                <li class="pebble" data-kind="objects"><a class="exp-main" href="https://pocket-study.vercel.app"><figure class="project-media" style="--tile: #f9f9f9; --tile-deep: #f2f2f2"><img src="../media/play/pocket-study.webp" alt="" width="1280" height="800" loading="lazy" /></figure><span class="name">Pocket Study</span></a><p class="exp-meta"><span class="kind">Object study</span></p></li>
+                <li class="pebble" data-kind="objects"><a class="exp-main" href="https://cassette-study-six.vercel.app"><figure class="project-media" style="--tile: #f9f9f9; --tile-deep: #f2f2f2"><img src="../media/play/cassette-study.webp" alt="" width="1280" height="800" loading="lazy" /></figure><span class="name">Cassette Study</span></a><p class="exp-meta"><span class="kind">Object study</span></p></li>
+                <li class="pebble" data-kind="objects"><a class="exp-main" href="https://x.com/AreadneMaria/status/2110369180641853903" aria-label="Matcha Machine, the video on X"><figure class="project-media" data-demo style="--tile: #f9f9f9; --tile-deep: #f2f2f2"><img src="../media/play/matcha-machine.webp" alt="" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="../media/play/matcha-machine.mp4" aria-hidden="true"></video></figure><span class="name">Matcha Machine</span></a><p class="exp-meta"><span class="kind">Object &middot; Video on X</span></p></li>
+              </ul>
+            </section>
+            <section class="art-panel" id="light" aria-labelledby="light-title" tabindex="-1">
+              <header class="chapter"><h2 id="light-title">Light</h2></header>
+              <p class="play-intro">Studies of light and glass.</p>
+              <ul class="field">
+                <li class="pebble" data-kind="light"><a class="exp-main" href="https://light-study-001-sightglass.vercel.app"><figure class="project-media"><img src="../media/play/sightglass.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">Sightglass</span></a><p class="exp-meta"><span class="kind">Light study</span></p></li>
+                <li class="pebble" data-kind="light"><a class="exp-main" href="https://light-study-002-fold-horizon.vercel.app"><figure class="project-media"><img src="../media/play/horizon.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">Horizon</span></a><p class="exp-meta"><span class="kind">Light study</span></p></li>
+                <li class="pebble" data-kind="light"><a class="exp-main" href="https://light-study-002-fold-gallery.vercel.app"><figure class="project-media"><img src="../media/play/fold-gallery.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">Fold Gallery</span></a><p class="exp-meta"><span class="kind">Light study</span></p></li>
+              </ul>
+            </section>
+            <section class="art-panel" id="sound" aria-labelledby="sound-title" tabindex="-1">
+              <header class="chapter"><h2 id="sound-title">Sound &amp; touch</h2></header>
+              <p class="play-intro">Instruments and things that answer when you touch them.</p>
+              <ul class="field">
+                <li class="pebble" data-kind="sound"><a class="exp-main" href="https://mariaareadne1.github.io/maria-showalter/work/iris/"><figure class="project-media"><img src="../media/play/iris.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">Iris</span></a><p class="exp-meta"><span class="kind">Sound &amp; touch</span></p></li>
+                <li class="pebble" data-kind="sound"><a class="exp-main" href="https://iris-resonance.vercel.app"><figure class="project-media"><img src="../media/play/iris-resonance.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">Iris Resonance</span></a><p class="exp-meta"><span class="kind">Sound &amp; touch</span></p></li>
+                <li class="pebble" data-kind="sound"><a class="exp-main" href="https://mariaareadne1.github.io/webaudio-synth/"><figure class="project-media"><img src="../media/play/tonus.webp" alt="" width="960" height="600" loading="lazy" /></figure><span class="name">TONUS</span></a><p class="exp-meta"><span class="kind">Sound &amp; touch</span></p></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <footer class="site-foot">
+          <a class="sign" href="../">Maria Showalter</a>
+          <ul class="contact">
+            <li><a href="https://github.com/Mariaareadne1">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/maria-showalter-16a905240/">LinkedIn</a></li>
+            <li><a href="https://x.com/AreadneMaria">X</a></li>
+            <li><a href="https://www.youtube.com/@Mariaareadne1">YouTube</a></li>
+            <li><a href="mailto:m.showalter@columbia.edu">Email</a></li>
+          </ul>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

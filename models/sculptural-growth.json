@@ -1,0 +1,17 @@
+{
+ "source": "assets/sculpture/sculptural-growth.glb",
+ "about": "Baked by scripts/bake-sculpture.mjs from src/world/worlds/sculptural-growth.guide.json. Layout: Float32 vertices x12 (pos3, nrm3, uv2, tan3, junction + 2*spineId), Uint32 indices, Float32 proxy positions x3, Uint32 proxy indices.",
+ "voxel": 0.045,
+ "blend": 0.5,
+ "vertices": 163686,
+ "indices": 982116,
+ "proxyVertices": 9821,
+ "proxyIndices": 58926,
+ "spines": [
+  "main",
+  "crown",
+  "reach",
+  "fork",
+  "under"
+ ]
+}
