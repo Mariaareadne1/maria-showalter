@@ -1,13 +1,16 @@
-# mariashowalter.com — launch holding site (branch `launch`)
+# mariashowalter.com (branch `launch`)
 
-While the new site is finished, the domain shows a holding page, and only three pieces are open:
+GitHub Pages serves this branch at mariashowalter.com. It holds:
 
-- `/meadow/` — Meadow, built from `Mariaareadne1/meadow-interactive`
-- `/pond/` — Pond, built from `Mariaareadne1/pond-interactive`
-- `/game-console/` — Game Console, the play edition of `Mariaareadne1/pocket-study` (a static Next.js export)
+- The site itself: home, `/work/`, `/playground/`, `/art/` (Making), `/about/`, `/music/`, and the
+  hidden `/writing/`. It is built from `Mariaareadne1/moss-hero` (branch `experiment/art-direction`).
+  Republish it from there with `sh scripts/publish-launch.sh`, then push this branch.
+- The standalone pieces, which that script leaves alone: `/meadow/`, `/pond/` and `/game-console/`
+  (rebuild them with `sh build-apps.sh`), plus `/Strudel/` and `strudel.html`.
+- The old case studies at `/work/filo/`, `/work/frameflow/` and `/work/iris/`, carried over from `main`.
 
-Every other address (the bare domain, old links, typos) shows the same "coming soon" page
-(`index.html` and `404.html` are identical). The old site is untouched on `main`.
+Wrong addresses show `404.html`. The old site is untouched on `main`. Pages' source branch is set
+in the repository's Settings → Pages.
 
 Rebuild the pieces after changing them: `sh build-apps.sh` (it builds each app with its base
 path set, from `~/Development/meadow`, `~/Development/pond` and `~/Development/pocket-study`, or `APPS_DIR`).
