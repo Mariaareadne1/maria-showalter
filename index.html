@@ -9,18 +9,19 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script>document.documentElement.classList.add('js');</script>
-    <script type="module" crossorigin src="./assets/main-DCEuyf4O.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-DLeRX6Bf.css">
+    <script type="module" crossorigin src="./assets/main-Cn1V8O91.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BksNv0vo.css">
   </head>
   <body>
     <header class="masthead" data-fade>
       <span class="masthead-mark">Portfolio &amp; studio</span>
       <span class="masthead-rule" aria-hidden="true"></span>
       <nav class="topnav" aria-label="Primary">
-        <a href="work/"><span class="nav-no" aria-hidden="true">01</span>Work</a>
-        <a href="playground/"><span class="nav-no" aria-hidden="true">02</span>Playground</a>
-        <a href="art/"><span class="nav-no" aria-hidden="true">03</span>Making</a>
-        <a href="about/"><span class="nav-no" aria-hidden="true">04</span>About</a>
+        <a href="./" aria-current="page"><span class="nav-no" aria-hidden="true">01</span>Home</a>
+        <a href="work/"><span class="nav-no" aria-hidden="true">02</span>Work</a>
+        <a href="playground/"><span class="nav-no" aria-hidden="true">03</span>Playground</a>
+        <a href="art/"><span class="nav-no" aria-hidden="true">04</span>Making</a>
+        <a href="about/"><span class="nav-no" aria-hidden="true">05</span>About</a>
       </nav>
     </header>
     <main>
@@ -44,17 +45,17 @@
             <a class="more" href="work/">See all projects <span aria-hidden="true">&rarr;</span></a>
           </header>
           <!-- Six featured projects, two to a row. Each shows a still; on hover (or, on a phone, once it is in
-               view) its demo clip fades in and plays. A click opens its quick view (src/ui/quickView.ts): the
-               picture grows into a panel with the clip, and the longer text and links from its .project-more
-               (after the list, matched by name). Without script the card is a plain link to its main page. To swap one, change its link, picture, clip and
-               both texts; the clip lives in public/media/work/ (silent, about 7 to 15 seconds). The rest are on /work/. -->
+               view) its demo clip fades in and plays. A card shows only its name and what it is; a click opens its quick view
+               (src/ui/quickView.ts): the picture grows into a panel that folds open, with the clip, and the text and
+               links from its .project-more (after the list, matched by name). Without script the card is a plain link to its main page. To swap one, change its link, picture, clip and
+               its .project-more; the clip lives in public/media/work/ (silent, about 7 to 15 seconds). The rest are on /work/. -->
           <ul class="projects">
-            <li class="project"><a href="https://github.com/Mariaareadne1/Filo"><figure class="project-media" data-demo><img src="media/work/filo-poster.webp" alt="An explainer from the Filo case study: a list of cafés ranked by asking whether a new place is better or worse than one already on it, running Filo’s own ranking step" width="1112" height="696" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/filo.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>Filo<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Mobile app</span><span>React Native</span></p><p class="line">Discover places through the people you trust. Expo, Supabase and Mapbox.</p></div></a></li>
-            <li class="project"><a href="work/littletide/"><figure class="project-media" data-demo data-frame="full" data-fit="contain"><img src="media/work/littletide.webp" alt="Three LittleTide screens: a painted Santa Monica coastline with the next high tide, the day&rsquo;s tide curve scrubbed to the evening low, and its Home Screen and Lock Screen widgets" width="1600" height="1000" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/littletide.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>LittleTide<span class="go" aria-hidden="true">&rarr;</span></h3><p class="chips"><span>iOS app</span><span>SwiftUI</span></p><p class="line">Tides at a glance from NOAA stations, drawn in Metal and on the Home Screen.</p></div></a></li>
-            <li class="project"><a href="https://frameflow-mauve-nine.vercel.app"><figure class="project-media" data-demo data-frame="full"><img src="media/work/frameflow-poster.webp" alt="FrameFlow&rsquo;s exported film of SafeScan on an orange backdrop, the camera close on a Dangerous verdict, then its studio with four camera Moments and the style picker" width="1280" height="720" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/frameflow.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>FrameFlow<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>macOS app</span><span>Electron &middot; Swift</span></p><p class="line">Screen recordings into product films: clicks become editable camera moments.</p></div></a></li>
-            <li class="project"><a href="https://github.com/Mariaareadne1/stencil"><figure class="project-media" data-demo><img src="media/work/stencil-poster.webp" alt="Stencil’s first screen: a handle and a product idea, ready to generate a brand kit" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/stencil.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>Stencil<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Hackathon</span><span>1st place, NYU</span></p><p class="line">Type a handle, get a whole brand identity: persona, assets, mockups, brand deck.</p></div></a></li>
-            <li class="project"><a href="work/safescan/"><figure class="project-media" data-demo><img src="media/work/safescan-poster.webp" alt="SafeScan in the browser: a pasted link to paypa1.com scored Suspicious, with the checks that fired listed under the score" width="1280" height="720" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/safescan.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>SafeScan<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Team web app</span><span>Security</span></p><p class="line">Checks a link or QR code for typosquats, phishing and brand impersonation before you open it, and shows which checks fired.</p></div></a></li>
-            <li class="project"><a href="https://plasticscircularity.org/our-progress/"><figure class="project-media" data-demo><img src="media/work/plastics.webp" alt="The Plastics Circularity progress tracker: a world map of recycling projects, clustered by country, with filters for country, status and category" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/plastics.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>Plastics Dashboard<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Python &middot; n8n</span><span>ACC</span></p><p class="line">The pipeline that keeps a global recycling-facility map current; shown in Geneva in 2025.</p></div></a></li>
+            <li class="project"><a href="https://github.com/Mariaareadne1/Filo"><figure class="project-media" data-demo><img src="media/work/filo-poster.webp" alt="Filo on an iPhone: a map of friends&rsquo; places near Columbia; marking Blue Java Cafe as been, two questions place it second among your cafés and its pin turns red" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/filo.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>Filo<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Mobile app</span><span>React Native</span></p></div></a></li>
+            <li class="project"><a href="work/littletide/"><figure class="project-media" data-demo data-frame="full"><img src="media/work/littletide-poster.webp" alt="LittleTide on an iPhone: a painted Santa Monica beach with the next high tide at 1:04 PM, then the day&rsquo;s tide curve scrubbed to that high tide" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/littletide.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>LittleTide<span class="go" aria-hidden="true">&rarr;</span></h3><p class="chips"><span>iOS app</span><span>SwiftUI</span></p></div></a></li>
+            <li class="project"><a href="https://frameflow-mauve-nine.vercel.app"><figure class="project-media" data-demo data-frame="full"><img src="media/work/frameflow-poster.webp" alt="The FrameFlow editor, then a take being made: recording SafeScan in a browser tab, stopping, and the studio turning the clicks into four camera Moments, with Moment 02 zooming in on a Dangerous verdict" width="1280" height="720" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/frameflow.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>FrameFlow<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>macOS app</span><span>Electron &middot; Swift</span></p></div></a></li>
+            <li class="project"><a href="https://github.com/Mariaareadne1/stencil"><figure class="project-media" data-demo><img src="media/work/stencil-poster.webp" alt="Stencil’s first screen: a handle and a product idea, ready to generate a brand kit" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/stencil.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>Stencil<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Hackathon</span><span>1st place, NYU</span></p></div></a></li>
+            <li class="project"><a href="work/safescan/"><figure class="project-media" data-demo><img src="media/work/safescan-poster.webp" alt="SafeScan in the browser: a pasted link to paypa1.com scored Suspicious, with the checks that fired listed under the score" width="1280" height="720" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/safescan.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>SafeScan<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Team web app</span><span>Security</span></p></div></a></li>
+            <li class="project"><a href="https://plasticscircularity.org/our-progress/"><figure class="project-media" data-demo><img src="media/work/plastics.webp" alt="The Plastics Circularity progress tracker: a world map of recycling projects, clustered by country, with filters for country, status and category" width="1280" height="800" loading="lazy" /><video muted loop playsinline preload="none" src="media/work/plastics.mp4" aria-hidden="true"></video></figure><div class="project-text"><h3>Plastics Dashboard<span class="go" aria-hidden="true">&nearr;</span></h3><p class="chips"><span>Python &middot; n8n</span><span>ACC</span></p></div></a></li>
           </ul>
           <!-- What each project's quick view says beyond its card, matched by name (src/ui/quickView.ts) -->
             <div class="project-more" data-for="Filo" hidden><p class="more-line">An app for finding places through people you trust: you follow friends&rsquo; maps and rank a new spot by comparing it with ones you already know. I&rsquo;m building it from my dorm room with Expo, Supabase and Mapbox.</p><p class="more-links"><a href="https://mariaareadne1.github.io/maria-showalter/work/filo/" data-kind="case">Case study<span aria-hidden="true"> &rarr;</span></a><a href="https://github.com/Mariaareadne1/Filo" data-kind="code">Code<span aria-hidden="true"> &nearr;</span></a></p></div>
@@ -65,57 +66,9 @@
             <div class="project-more" data-for="Plastics Dashboard" hidden><p class="more-line">For the American Chemistry Council I built the Python and n8n pipeline that keeps the Plastics Circularity map of recycling projects up to date. It was presented at their 2025 conference in Geneva.</p><p class="more-links"><a href="https://plasticscircularity.org/our-progress/" data-kind="site">Visit the map<span aria-hidden="true"> &nearr;</span></a></p></div>
         </section>
 
-        <section class="showcase sheet" id="playground" aria-labelledby="play-title">
+        <section class="about-blurb sheet" id="about" aria-labelledby="about-title" data-sky>
           <header class="chapter">
             <p class="chapter-no" aria-hidden="true">02</p>
-            <h2 id="play-title">Interactive designs</h2>
-            <a class="more" href="playground/">View all <span aria-hidden="true">&rarr;</span></a>
-          </header>
-          <!-- One design at a time, across the whole page. Swipe, use the arrows or the names below. A design with a
-               live site (data-live) runs in the page, over its clip or poster; data-live-own marks sites that allow
-               only mariashowalter.com and local development to show them. Sky Study and Matcha Machine have no live
-               site: they play their clip (public/media/play/) and open their post on X. Under each: X and its site. -->
-          <div class="stage" data-stage>
-            <ul class="slides" tabindex="0" aria-label="Interactive designs, one at a time">
-              <li class="slide" data-live="https://pocket-study.vercel.app" data-name="Pocket Study" aria-roledescription="slide" aria-label="1 of 8: Pocket Study"><div class="slide-frame"><img class="slide-media" src="media/play/pocket-study.webp" alt="" loading="lazy" aria-hidden="true" /><a class="slide-play" href="https://pocket-study.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" data-live="https://cassette-study-six.vercel.app" data-name="Cassette Study" aria-roledescription="slide" aria-label="2 of 8: Cassette Study"><div class="slide-frame"><img class="slide-media" src="media/play/cassette-study.webp" alt="" loading="lazy" aria-hidden="true" /><a class="slide-play" href="https://cassette-study-six.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" data-live="https://meadow-interactive.vercel.app" data-live-own data-name="Meadow" aria-roledescription="slide" aria-label="3 of 8: Meadow"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/meadow.webp" src="media/play/meadow.mp4" aria-hidden="true"></video><a class="slide-play" href="https://meadow-interactive.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" data-live="https://pond-interactive.vercel.app" data-live-own data-name="Pond" aria-roledescription="slide" aria-label="4 of 8: Pond"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/pond.webp" src="media/play/pond.mp4" aria-hidden="true"></video><a class="slide-play" href="https://pond-interactive.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" aria-roledescription="slide" aria-label="5 of 8: Sky Study"><div class="slide-link"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/sky-study.webp" src="media/play/sky-study.mp4" aria-hidden="true"></video></div></li>
-              <li class="slide" data-live="https://wind-study.vercel.app" data-live-own data-name="Wind Study" aria-roledescription="slide" aria-label="6 of 8: Wind Study"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/wind-study.webp" src="media/play/wind-study.mp4" aria-hidden="true"></video><a class="slide-play" href="https://wind-study.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" data-live="https://somewhere-else-six.vercel.app" data-live-own data-name="Somewhere Else" aria-roledescription="slide" aria-label="7 of 8: Somewhere Else"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/somewhere-else.webp" src="media/play/somewhere-else.mp4" aria-hidden="true"></video><a class="slide-play" href="https://somewhere-else-six.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" aria-roledescription="slide" aria-label="8 of 8: Matcha Machine"><div class="slide-link"><video class="slide-media" data-fit="contain" style="background: #f9f9f9" muted loop playsinline preload="none" poster="media/play/matcha-machine.webp" src="media/play/matcha-machine.mp4" aria-hidden="true"></video></div></li>
-            </ul>
-            <button type="button" class="stage-step stage-step--prev" data-step="-1" aria-label="Previous design">&larr;</button>
-            <button type="button" class="stage-step stage-step--next" data-step="1" aria-label="Next design">&rarr;</button>
-          </div>
-          <div class="stage-foot">
-            <div class="stage-captions" aria-live="polite">
-              <p class="stage-caption" data-caption><span class="project-no" aria-hidden="true">01 / 08</span><span class="stage-name">Pocket Study</span><a class="stage-link" data-kind="vercel" href="https://pocket-study.vercel.app">Vercel<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">02 / 08</span><span class="stage-name">Cassette Study</span><a class="stage-link" data-kind="vercel" href="https://cassette-study-six.vercel.app">Vercel<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">03 / 08</span><span class="stage-name">Meadow</span><a class="stage-link" data-kind="x" href="https://x.com/AreadneMaria/status/2114898325451444419">Post on X<span aria-hidden="true"> &nearr;</span></a><a class="stage-link" data-kind="vercel" href="https://meadow-interactive.vercel.app">Vercel<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">04 / 08</span><span class="stage-name">Pond</span><a class="stage-link" data-kind="x" href="https://x.com/AreadneMaria/status/2115090786979299550">Post on X<span aria-hidden="true"> &nearr;</span></a><a class="stage-link" data-kind="vercel" href="https://pond-interactive.vercel.app">Vercel<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">05 / 08</span><span class="stage-name">Sky Study</span><a class="stage-link" data-kind="x" href="https://x.com/AreadneMaria/status/2114859334677254291">Post on X<span aria-hidden="true"> &nearr;</span></a><a class="stage-link" data-kind="code" href="https://github.com/Mariaareadne1/sky-study">Code<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">06 / 08</span><span class="stage-name">Wind Study</span><a class="stage-link" data-kind="vercel" href="https://wind-study.vercel.app">Vercel<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">07 / 08</span><span class="stage-name">Somewhere Else</span><a class="stage-link" data-kind="x" href="https://x.com/AreadneMaria/status/2122756211028144267">Post on X<span aria-hidden="true"> &nearr;</span></a><a class="stage-link" data-kind="vercel" href="https://somewhere-else-six.vercel.app">Vercel<span aria-hidden="true"> &nearr;</span></a></p>
-              <p class="stage-caption" data-caption hidden><span class="project-no" aria-hidden="true">08 / 08</span><span class="stage-name">Matcha Machine</span><a class="stage-link" data-kind="x" href="https://x.com/AreadneMaria/status/2110369180641853903">Post on X<span aria-hidden="true"> &nearr;</span></a></p>
-            </div>
-            <ol class="stage-index" aria-label="Choose a design">
-              <li><button type="button" data-goto="0" aria-current="true">Pocket Study</button></li>
-              <li><button type="button" data-goto="1" aria-current="false">Cassette Study</button></li>
-              <li><button type="button" data-goto="2" aria-current="false">Meadow</button></li>
-              <li><button type="button" data-goto="3" aria-current="false">Pond</button></li>
-              <li><button type="button" data-goto="4" aria-current="false">Sky Study</button></li>
-              <li><button type="button" data-goto="5" aria-current="false">Wind Study</button></li>
-              <li><button type="button" data-goto="6" aria-current="false">Somewhere Else</button></li>
-              <li><button type="button" data-goto="7" aria-current="false">Matcha Machine</button></li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="about-blurb sheet" id="about" aria-labelledby="about-title">
-          <header class="chapter">
-            <p class="chapter-no" aria-hidden="true">03</p>
             <h2 id="about-title">Hello</h2>
           </header>
           <div class="about-trace" aria-hidden="true">
@@ -124,13 +77,17 @@
           </div>
           <div class="about-copy">
             <p class="blurb">I&rsquo;m Maria, a design engineer and developer studying computer science at Barnard College, Columbia. I&rsquo;m building Filo, researching neurosymbolic AI, and live coding music.</p>
-            <a class="more" href="about/">More about me <span aria-hidden="true">&rarr;</span></a>
+            <p class="about-links"><a class="more" href="about/">More about me <span aria-hidden="true">&rarr;</span></a><a class="more" href="playground/">More interactive designs <span aria-hidden="true">&rarr;</span></a></p>
+            <!-- The clouds come from the Sky Study (src/ui/clouds): drag around here to draw one. The note shows
+                 once the clouds are running; a touch screen gets its own wording, and the button adds one for
+                 anyone on a keyboard. -->
+            <p class="sky-note"><span class="sky-how sky-how--pointer">Drag around here to draw a cloud.</span><span class="sky-how sky-how--touch">Hold, then drag, to draw a cloud.</span> They&rsquo;re from my Sky Study. <button type="button" class="sky-add" data-sky-add>Add one</button></p>
           </div>
         </section>
 
         <section class="recently sheet" aria-labelledby="recent-title">
           <header class="chapter">
-            <p class="chapter-no" aria-hidden="true">04</p>
+            <p class="chapter-no" aria-hidden="true">03</p>
             <h2 id="recent-title">Recently</h2>
           </header>
           <div class="recent-grid">
@@ -141,7 +98,7 @@
             </figure>
             <div class="recent-copy">
               <p class="tag">Algorave &middot; live coding</p>
-              <h3>A 12-minute live coding set</h3>
+              <h3>A 13-minute live coding set</h3>
               <p class="line">My newest Algorave set: music written and changed live in Strudel, the code projected as it plays.</p>
               <a class="recent-more" href="art/">More of what I make <span class="recent-go" aria-hidden="true">&rarr;</span></a>
               <p class="recent-sub">Murals, 35mm film, digital art and live coding, on <a href="art/">Making</a>.</p>
