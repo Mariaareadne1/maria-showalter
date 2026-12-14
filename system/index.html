@@ -9,9 +9,9 @@
     <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <script>document.documentElement.classList.add('js');</script>
-    <script type="module" crossorigin src="../assets/system-Bv3Uhd4o.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/main-Dnpt6bK7.js">
-    <link rel="stylesheet" crossorigin href="../assets/main-CXUDHSmS.css">
+    <script type="module" crossorigin src="../assets/system-BdAeBi6J.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/main-DCEuyf4O.js">
+    <link rel="stylesheet" crossorigin href="../assets/main-DLeRX6Bf.css">
     <link rel="stylesheet" crossorigin href="../assets/system-page-CXb504TC.css">
   </head>
   <body>
@@ -142,7 +142,7 @@
         <section class="sys-section" aria-labelledby="s-space">
           <header class="chapter"><p class="chapter-no" aria-hidden="true">07</p><h2 id="s-space">Space and shape</h2></header>
           <div class="sys-prose">
-            <p>Spacing comes in 4px steps, and large spacing is counted in cells of the graph paper: a section opens on 120px of space, one major cell, instead of a rule or a number; rows of projects are three cells apart. Shapes are square, with one exception: pictures and clips get 4px corners and a hairline edge, so they sit on the page rather than in a box.</p>
+            <p>Spacing comes in 4px steps, and large spacing is counted in cells of the graph paper: a section opens on 120px of space, one major cell, instead of a rule or a number; rows of projects are three cells apart. Shapes are square, with one exception: pictures and clips get 4px corners and a hairline edge, which is enough to set them off without a box around them.</p>
           </div>
           <ul class="sys-space" aria-label="Spacing steps">
             <li style="--w: var(--s-1)"><i></i><code>4</code></li>
@@ -175,7 +175,8 @@
             <li><h3>Move only what takes you somewhere</h3><p>An arrow steps 4px toward where it leads. A picture lifts 1.2%, because it&rsquo;s the thing you&rsquo;ll open.</p></li>
             <li><h3>Frequent things don&rsquo;t animate</h3><p>The light and dark switch, the nav and the bar change at once. Motion you see twenty times a visit becomes friction.</p></li>
             <li><h3>Pages cross over</h3><p>Moving between pages, the bar stays still and the title turns into the next one in place. A project&rsquo;s picture grows into its case study.</p></li>
-            <li><h3>Nothing loops but the world</h3><p>No pulsing, no marquees. A project&rsquo;s clip plays only while you point at it.</p></li>
+            <li><h3>Nothing loops but the world</h3><p>No pulsing, no marquees. A project&rsquo;s clip plays only while you point at it, or while its quick view is open.</p></li>
+            <li><h3>A project opens where it is</h3><p>Click a project on the home page and its picture grows out of the card into a panel, the way a shop shows you a thing up close: the clip large, a few sentences, and the live site, case study and code. Close it and it shrinks back into its card.</p></li>
             <li><h3>Reduced motion</h3><p>Nothing travels or scales. Fades stay, at the hover speed, and the world holds still.</p></li>
           </ul>
         </section>
@@ -199,12 +200,15 @@
               <tr><th scope="row">Text link</th><td>Underline thickens from 1 to 2px</td><td>&mdash;</td><td>Thick underline and the ring</td></tr>
               <tr><th scope="row">Link with &rarr;</th><td>Arrow steps 4px right</td><td>&mdash;</td><td>As above</td></tr>
               <tr><th scope="row">Link with &nearr;</th><td>Arrow steps up and out</td><td>&mdash;</td><td>As above</td></tr>
-              <tr><th scope="row">Project</th><td>Picture lifts 1.2%, clip plays</td><td>Picture settles to 99.4%</td><td>The ring</td></tr>
+              <tr><th scope="row">Project</th><td>Picture lifts 1.2%, clip plays</td><td>Picture settles to 99.4%, then grows into its quick view</td><td>The ring, and the clip plays</td></tr>
+              <tr><th scope="row">Quick view</th><td>Links thicken, arrows step</td><td>Close fills with ink</td><td>Starts on Close; Esc shrinks it back into the card</td></tr>
               <tr><th scope="row">Button</th><td>Underline or ink fill</td><td>Shrinks to 97% for 90ms</td><td>The ring</td></tr>
+              <tr><th scope="row">The butterfly</th><td>Holds still so you can reach it</td><td>Startles and says something, in a speech bubble</td><td>The ring follows it as it flies</td></tr>
             </tbody>
           </table>
           <div class="sys-prose">
             <p>Every page ends in a title block, like the corner of a drawing: its sheet number, who drew it, what it&rsquo;s set in and built with, and when it was last revised. Its registration mark is the one drafting mark the site keeps from the blueprint version.</p>
+            <p>The butterfly on the home page is the one playful thing. Poke it and it answers in a square bubble of paper and ink, a little crosser each time, and a screen reader hears it too. Keep going and it gives in and draws you something. There&rsquo;s no butterfly with reduced motion.</p>
             <p>The ring is 2px of ink, 3px out, and only for the keyboard. Hover effects that move things only apply to pointers that can hover, so on a phone nothing stays lifted after a tap.</p>
           </div>
         </section>
@@ -232,7 +236,7 @@
           <ul class="sys-rules sys-rules--small">
             <li><h3>Audit before you write rules</h3><p>Counting what was really in the styles made the rules obvious. Seventeen durations clustered into five without forcing.</p></li>
             <li><h3>Looks hide contrast bugs</h3><p>The labels and the dark-mode focus ring both looked fine and both failed AA. A number caught them; my eye didn&rsquo;t.</p></li>
-            <li><h3>Fewer moving parts feel faster</h3><p>Taking motion off the things used most made the site feel quicker, not plainer.</p></li>
+            <li><h3>Fewer moving parts feel faster</h3><p>Taking motion off the things people use most made the site feel quicker. I expected it to look plainer too, and it didn&rsquo;t.</p></li>
             <li><h3>Next</h3><p>A contrast check in the test suite, moving the oldest style layers fully onto tokens, and writing down the world&rsquo;s own motion: how the moss grows in and answers the pointer.</p></li>
           </ul>
           <p class="sys-credit">Read alongside: Maria Alejandra T&eacute;llez on <a class="sys-link" href="https://www.mariaalejandratellez.com/portfolio-item/case-study-building-my-portfolio-design-system/">building her portfolio&rsquo;s design system <span aria-hidden="true">&nearr;</span></a>, Linear on <a class="sys-link" href="https://linear.app/now/how-we-redesigned-the-linear-ui">redesigning its interface <span aria-hidden="true">&nearr;</span></a>, and <a class="sys-link" href="https://rauno.me/craft/interaction-design">Invisible details of interaction design <span aria-hidden="true">&nearr;</span></a>.</p>

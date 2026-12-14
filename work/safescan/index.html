@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-page="case">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="SafeScan, a team project: a QR code and link checker that shows the link, a risk score and the checks that fired before you open anything. Case study and design document." />
+    <title>SafeScan — Maria Showalter</title>
+    <link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" crossorigin src="../../assets/main-DCEuyf4O.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/main-DLeRX6Bf.css">
+  </head>
+  <body>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <header class="masthead" data-fade>
+        <a class="masthead-mark home" href="../../" aria-label="Maria Showalter, home"><span class="mark-full" aria-hidden="true">Maria Showalter</span><span class="mark-short" aria-hidden="true">MS</span></a>
+        <span class="masthead-rule" aria-hidden="true"></span>
+        <nav class="topnav" aria-label="Primary">
+          <a href="../../work/" aria-current="page"><span class="nav-no" aria-hidden="true">01</span>Work</a>
+          <a href="../../playground/"><span class="nav-no" aria-hidden="true">02</span>Playground</a>
+          <a href="../../art/"><span class="nav-no" aria-hidden="true">03</span>Making</a>
+          <a href="../../about/"><span class="nav-no" aria-hidden="true">04</span>About</a>
+        </nav>
+      </header>
+    <main class="sub">
+      <article class="page cs">
+        <header class="sub-head cs-head">
+          <p class="kicker" data-rise style="--i:0"><a href="../">Work</a> <span aria-hidden="true">/</span> Case study</p>
+          <h1 data-rise style="--i:1">SafeScan</h1>
+          <p class="sub-lede" data-rise style="--i:2">A QR code checker that shows you where a code really leads, how worried to be, and why, before anything opens. A team project for a course on usable security.</p>
+        </header>
+
+        <section class="cs-lead" aria-label="About the project">
+        <dl class="cs-meta" data-rise style="--i:3">
+          <div><dt>My part</dt><dd>The result screen, risk meter and URL breakdown, the 11 rules, onboarding, the countdown before a risky link. Two of the four usability sessions.</dd></div>
+          <div><dt>Team</dt><dd>Four students: <a href="https://github.com/Umme-R">Umme Raisah</a>, <a href="https://github.com/jid2118">Jada</a>, <a href="https://github.com/oat1e">Helen Zheng</a> and me</dd></div>
+          <div><dt>When</dt><dd>Spring 2026, then a web version in December</dd></div>
+          <div><dt>Built with</dt><dd>Flutter, Dart, Google Safe Browsing, Vercel functions</dd></div>
+        </dl>
+        <p class="links cs-links" data-rise style="--i:4">
+          <a href="https://safescan-ten.vercel.app/app/">Try it <span aria-hidden="true">&nearr;</span></a>
+          <a href="safescan-design-document.pdf">Design document, PDF <span aria-hidden="true">&nearr;</span></a>
+          <a href="https://github.com/Mariaareadne1/safescan">Code <span aria-hidden="true">&nearr;</span></a>
+        </p>
+
+        <figure class="cs-wide" data-rise style="--i:5">
+          <div class="cs-tile cs-film">
+            <video src="../../media/work/safescan.mp4" poster="../../media/work/safescan-poster.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata"
+              aria-label="SafeScan checking paypa1.com, which scores Suspicious with its reasons listed, then reading a QR code from the camera, which scores Dangerous"></video>
+          </div>
+          <figcaption>The web version, recorded in real time. paypa1.com scores Suspicious; a QR code held up to the camera scores Dangerous. The QR code is a test image fed to the browser&rsquo;s camera.</figcaption>
+        </figure>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-problem">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">01</p><h2 id="s-problem">A QR code hides its link</h2></header>
+          <div class="cs-body">
+            <p>You can read a link before you click it. You can&rsquo;t read a QR code. The phone&rsquo;s camera decodes it and offers to open it, and most people tap. QR codes are on club flyers at bus stops, on restaurant tables and on payment stands, which is exactly why they are a good way to deliver a phishing page.</p>
+            <p>We designed for three moments: a student deciding whether to scan a flyer, someone paying through a code at a counter, and someone scanning an ad. In each one the person wants to go somewhere; the app&rsquo;s job is to show them where, and whether that is a good idea, in the second before they go.</p>
+            <p>Other scanners decode the code and stop there, or train a model on a dataset we didn&rsquo;t have time to build. We combined Google&rsquo;s list of known bad sites with rules of our own, and put the effort into how the answer is shown.</p>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-rules">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">02</p><h2 id="s-rules">Four rules for the result screen</h2></header>
+          <div class="cs-body">
+            <ol class="cs-principles">
+              <li><strong>Never open anything on its own.</strong> Scanning only ever leads to the result screen. Opening the link is always a separate tap.</li>
+              <li><strong>A scale, not a yes or no.</strong> A green tick teaches people to stop looking. A score from 0 to 100, in three bands, says how sure the app is and leaves room for doubt.</li>
+              <li><strong>Show the work.</strong> Every check that fired is listed in plain words, next to the link itself, so the verdict can be checked rather than trusted.</li>
+              <li><strong>Friction, not a wall.</strong> A risky link can still be opened: it is the person&rsquo;s call. But &ldquo;Open anyway&rdquo; counts down from three first, so it is never an accident.</li>
+            </ol>
+            <p>The last rule settles a tension in our own design document. One security goal says the app should only open links shown to be safe; the ethics analysis says people must stay free to decide for themselves. The countdown, which I built, keeps both.</p>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-scale">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">03</p><h2 id="s-scale">The verdict scale</h2></header>
+          <div class="cs-body">
+            <p>Everything on the result screen hangs off one number. Eleven hand-written rules add points; if Google lists the link as dangerous, the score is 100 and nothing else matters. The total falls into one of three bands, and each band has one colour and one word, used everywhere the verdict appears: the ring, the word under it, the meter and the button.</p>
+          </div>
+          <figure class="cs-scale">
+            <div class="scale" role="img" aria-label="The scale from 0 to 100. Safe is 0 to 34, Suspicious 35 to 69, Dangerous 70 to 100. github.com scores 0, arnazon.com 25, paypa1.com 55, paypal.com.secure-login.xyz/verify 95.">
+              <div class="scale-pins scale-pins--top">
+                <span class="pin" style="--at:0"><span class="pin-url">github.com</span><b>0</b></span>
+                <span class="pin" style="--at:55"><span class="pin-url">paypa<mark>1</mark>.com</span><b>55</b></span>
+              </div>
+              <div class="scale-bar">
+                <span class="band band--safe"></span><span class="band band--suspicious"></span><span class="band band--dangerous"></span>
+              </div>
+              <div class="scale-pins scale-pins--bottom">
+                <span class="pin pin--miss" style="--at:25"><span class="pin-url">a<mark>rn</mark>azon.com</span><b>25</b></span>
+                <span class="pin pin--end" style="--at:95"><span class="pin-url">paypal.com.secure-login.<mark>xyz</mark>/verify</span><b>95</b></span>
+              </div>
+            </div>
+            <ol class="scale-key">
+              <li><span class="swatch band--safe"></span><b>Safe</b><span>0&ndash;34</span><code>#10B981</code></li>
+              <li><span class="swatch band--suspicious"></span><b>Suspicious</b><span>35&ndash;69</span><code>#FACC15</code></li>
+              <li><span class="swatch band--dangerous"></span><b>Dangerous</b><span>70&ndash;100</span><code>#EF4444</code></li>
+            </ol>
+            <figcaption>Four links on the scale. The marked characters are the ones that tripped a rule. arnazon.com, with &ldquo;rn&rdquo; standing in for &ldquo;m&rdquo;, is a miss: it scores 25 and passes as Safe.</figcaption>
+          </figure>
+          <div class="cs-body">
+            <p>I expanded the heuristics to these eleven rules. The weights are judgement calls, and the design document says so: we found no scoring system to borrow, so each rule is a well-known sign of a phishing link and the points say how strong a sign we think it is.</p>
+          </div>
+          <div class="cs-table-wrap">
+            <table class="cs-table">
+              <caption class="sr">The eleven rules and their points</caption>
+              <thead><tr><th scope="col">Rule</th><th scope="col" class="pts">Points</th><th scope="col" class="weight"><span class="sr">Weight</span></th></tr></thead>
+              <tbody>
+                <tr><td>Domain one or two characters off a known brand</td><td class="pts">45 / 25</td><td class="weight"><span style="--w:45"></span></td></tr>
+                <tr><td>A known brand outside the real domain, as in paypal.example.com</td><td class="pts">35</td><td class="weight"><span style="--w:35"></span></td></tr>
+                <tr><td>@, %00 or %2F%2F hidden in the address</td><td class="pts">35</td><td class="weight"><span style="--w:35"></span></td></tr>
+                <tr><td>A raw IP address instead of a name</td><td class="pts">30</td><td class="weight"><span style="--w:30"></span></td></tr>
+                <tr><td>Phishing words like login, verify, secure</td><td class="pts">30 / 15</td><td class="weight"><span style="--w:30"></span></td></tr>
+                <tr><td>Extra subdomains</td><td class="pts">25 / 10</td><td class="weight"><span style="--w:25"></span></td></tr>
+                <tr><td>Digits in the domain name</td><td class="pts">25 / 10</td><td class="weight"><span style="--w:25"></span></td></tr>
+                <tr><td>A cheap top-level domain like .xyz or .tk</td><td class="pts">20</td><td class="weight"><span style="--w:20"></span></td></tr>
+                <tr><td>Hyphens in the domain</td><td class="pts">20 / 10</td><td class="weight"><span style="--w:20"></span></td></tr>
+                <tr><td>Longer than 150 characters, or 100</td><td class="pts">20 / 10</td><td class="weight"><span style="--w:20"></span></td></tr>
+                <tr><td>Plain HTTP</td><td class="pts">15</td><td class="weight"><span style="--w:15"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-screen">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">04</p><h2 id="s-screen">Reading the result</h2></header>
+          <div class="cs-anatomy">
+            <figure class="cs-phone">
+              <img src="result-dangerous.webp" width="720" height="1875" loading="lazy" alt="SafeScan result for paypal.com.secure-login.xyz/verify: a red ring reading 95 Risk, the word Dangerous, a red meter at 95 of 100, the destination URL, the URL broken into protocol, domain and path, and a list of the checks that fired." />
+            </figure>
+            <ol class="cs-notes">
+              <li><strong>The verdict.</strong> The score in a ring, the band&rsquo;s word in the band&rsquo;s colour, and the single biggest reason under it. Most people read only this, so it has to be right on its own.</li>
+              <li><strong>The meter.</strong> The same score on a bar from 0 to 100. Where it stops says how close a Suspicious link was to Dangerous.</li>
+              <li><strong>The link, spelled out.</strong> The full destination, after any short links have been followed, in a box you can read and copy.</li>
+              <li><strong>The breakdown.</strong> Protocol, domain and path on separate lines. &ldquo;paypal.com.secure-login.xyz&rdquo; reads very differently once the domain stands alone.</li>
+              <li><strong>Every check that fired.</strong> In plain words, including whether Google was asked. Then the button, which for this link is &ldquo;Open anyway&rdquo; and counts down.</li>
+            </ol>
+          </div>
+          <div class="cs-trio">
+            <figure><div class="cs-crop"><img src="result-safe.webp" width="720" height="1875" loading="lazy" alt="Result for github.com: 0, Safe" /></div><figcaption>github.com &middot; 0 &middot; Safe</figcaption></figure>
+            <figure><div class="cs-crop"><img src="result-suspicious.webp" width="720" height="1875" loading="lazy" alt="Result for paypa1.com: 55, Suspicious" /></div><figcaption>paypa1.com &middot; 55 &middot; Suspicious</figcaption></figure>
+            <figure><div class="cs-crop"><img src="result-dangerous.webp" width="720" height="1875" loading="lazy" alt="Result for paypal.com.secure-login.xyz/verify: 95, Dangerous" /></div><figcaption>paypal.com.secure-login.xyz &middot; 95 &middot; Dangerous</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-testing">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">05</p><h2 id="s-testing">What testing changed</h2></header>
+          <div class="cs-body">
+            <p>We ran four cognitive walkthroughs on a phone simulator, with QR codes we picked in advance: some safe, some from a public phishing database, chosen to be harmless if opened.<sup><a href="#fn-1" id="fr-1" aria-describedby="fn-title">1</a></sup> Helen and I ran two of them. Another team in the course also reviewed the app against the Laws of UX.</p>
+          </div>
+          <dl class="cs-stats">
+            <div><dt>Walkthroughs</dt><dd>4</dd></div>
+            <div><dt>Peer reviewers</dt><dd>4</dd></div>
+            <div><dt>SUS scores</dt><dd>97.5, 97.5, 90<sup><a href="#fn-2" id="fr-2" aria-describedby="fn-title">2</a></sup></dd></div>
+          </dl>
+          <div class="cs-body">
+            <p>Everyone found the flow easy, and one was so surprised by the speed she doubted it had read the code. The problems were all about meaning, not finding things:</p>
+            <ul class="cs-findings">
+              <li><strong>Mixed signals.</strong> One screen said &ldquo;Dangerous&rdquo;, showed &ldquo;Error: Invalid URL&rdquo; and offered &ldquo;Open anyway&rdquo;. Reviewers couldn&rsquo;t tell a broken scan from a real threat. In the web version, whether Google was reached is its own line, so a lookup that fails no longer reads as a dangerous link.</li>
+              <li><strong>&ldquo;What made it unsafe?&rdquo;</strong> One participant couldn&rsquo;t see why a link was flagged, and another hit a safe-looking link marked unsafe. The result screen now lists every check that fired, in plain words, so the reason is always on screen.</li>
+              <li><strong>The next scan.</strong> &ldquo;Scan another&rdquo; went back to the home screen, when people expected the camera. It now opens the camera.</li>
+              <li><strong>History.</strong> People wanted to search past scans and open them. We added search; opening from history and filtering by verdict were next on the list.</li>
+            </ul>
+            <p>Reviewers also flagged a long URL as too much to hold in your head, and suggested showing the domain first. The URL breakdown does that.</p>
+          </div>
+          <div class="cs-laws">
+            <div>
+              <h3>Held up</h3>
+              <ul>
+                <li><b>Hick&rsquo;s law</b> One main action per screen</li>
+                <li><b>Fitts&rsquo;s law</b> Large buttons, easy to tap</li>
+                <li><b>Jakob&rsquo;s law</b> A camera frame and result page people already know</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Broke</h3>
+              <ul>
+                <li><b>Tesler&rsquo;s law</b> An error and a verdict on one screen, left for the user to sort out</li>
+                <li><b>Miller&rsquo;s law</b> A very long URL shown whole</li>
+                <li><b>Postel&rsquo;s law</b> &ldquo;Dangerous&rdquo;, &ldquo;Invalid URL&rdquo; and &ldquo;Open anyway&rdquo; together</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-limits">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">06</p><h2 id="s-limits">What it can&rsquo;t catch</h2></header>
+          <div class="cs-body">
+            <p>The design document is explicit that SafeScan does not catch every bad link, and the interface shouldn&rsquo;t pretend otherwise. The gaps we know about:</p>
+            <ul class="cs-findings">
+              <li><strong>Look-alike letters.</strong> arnazon.com passes. The edit-distance rule counts one changed letter, but &ldquo;rn&rdquo; for &ldquo;m&rdquo; is two.</li>
+              <li><strong>Sites that hide from checkers.</strong> A redirect that behaves differently when it thinks a bot is asking will show us a clean page.</li>
+              <li><strong>Brand-new sites.</strong> A fresh phishing page on a plain .com with no tell-tale words has nothing for the rules to catch, and isn&rsquo;t on Google&rsquo;s list yet.</li>
+              <li><strong>What&rsquo;s inside the page.</strong> We judge the address, not the content, so malware inside an otherwise good site is out of reach.</li>
+            </ul>
+            <p>Our own audit also found two things in the code: scan history was written to the phone unencrypted, and the Safe Browsing key travelled in the request URL, where logs can see it.</p>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-web">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">07</p><h2 id="s-web">Bringing it to the web</h2></header>
+          <div class="cs-body">
+            <p>The course version ran on phones and in a debug browser next to a local proxy. In December I made a web version anyone can open, in my copy of the team&rsquo;s repository, and it fixed two things the audit raised:</p>
+            <ul class="cs-findings">
+              <li><strong>The key stays on the server.</strong> A small function holds the Safe Browsing key and the page never sees it. With no key, the app says Google wasn&rsquo;t asked and runs the 11 rules, instead of failing as if the link were dangerous.</li>
+              <li><strong>Short links are followed on the server.</strong> bit.ly and QR code services are checked where they land. The server refuses private and local addresses, so it can&rsquo;t be used to look inside a network.</li>
+              <li><strong>Upload a QR code.</strong> The course version ruled this out on purpose: scan with the camera. On a laptop, a screenshot of the code is usually all you have, so the web version reads photos too.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-team">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">08</p><h2 id="s-team">The team</h2></header>
+          <ul class="cs-team">
+            <li><a href="https://github.com/Umme-R">Umme Raisah</a><p>Started the app, connected Google Safe Browsing, scan history and search, the animated score, and the design document.</p></li>
+            <li><a href="https://github.com/jid2118">Jada</a><p>The camera scanner, the link expander and its server, typosquat scoring by edit distance, Safe Browsing&rsquo;s update API.</p></li>
+            <li><a href="https://github.com/oat1e">Helen Zheng</a><p>The first interface passes and their layout fixes. Ran usability sessions with me.</p></li>
+            <li><a href="https://github.com/Mariaareadne1">Maria Showalter</a><p>The dark redesign, the paste box, the risk meter and URL breakdown, stats, onboarding, the countdown, the 11 rules. Later, the web version.</p></li>
+          </ul>
+          <p class="cs-small">Everyone&rsquo;s work is in the <a href="https://github.com/Umme-R/safe_scan_flutter">original repository</a>. <a href="https://github.com/Mariaareadne1/safescan">My copy</a> keeps the full history.</p>
+        </section>
+
+        <section class="cs-sec" aria-labelledby="s-doc">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">09</p><h2 id="s-doc">The full design document</h2></header>
+          <a class="cs-doc" href="safescan-design-document.pdf">
+            <span class="cs-doc-title">SafeScan design document <span aria-hidden="true">&nearr;</span></span>
+            <span class="cs-doc-meta">PDF &middot; 19 pages &middot; 220 KB</span>
+            <ol class="cs-doc-toc">
+              <li><span>Overview, use cases and related work</span><span>4</span></li>
+              <li><span>Requirements and threat model</span><span>5</span></li>
+              <li><span>Design, ethics and standards</span><span>8</span></li>
+              <li><span>Implementation</span><span>12</span></li>
+              <li><span>Usability evaluation</span><span>15</span></li>
+              <li><span>Security evaluation and peer audit</span><span>18</span></li>
+            </ol>
+          </a>
+          <p class="cs-small">The course report this page is drawn from: the threat model, the Menlo Report ethics analysis, the standards we worked to (NIST SP 800-63B, OWASP MASVS), the walkthrough notes and the code audit.</p>
+        </section>
+
+        <aside class="cs-sec cs-footnotes" aria-labelledby="fn-title">
+          <h2 id="fn-title" class="sr">Notes</h2>
+          <ol>
+            <li id="fn-1">The links came from a public phishing database and were chosen so that opening one would do no real harm. <a href="#fr-1" aria-label="Back to the text">&uarr;</a></li>
+            <li id="fn-2">System Usability Scale, from three of the four participants, scored the standard way out of 100. Three people is far too few to generalise from; it says the flow didn&rsquo;t get in their way. <a href="#fr-2" aria-label="Back to the text">&uarr;</a></li>
+          </ol>
+        </aside>
+
+        <footer class="site-foot">
+          <a class="sign" href="../../">Maria Showalter</a>
+          <ul class="contact">
+            <li><a href="https://github.com/Mariaareadne1">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/maria-showalter-16a905240/">LinkedIn</a></li>
+            <li><a href="https://x.com/AreadneMaria">X</a></li>
+            <li><a href="https://www.youtube.com/@Mariaareadne1">YouTube</a></li>
+            <li><a href="mailto:m.showalter@columbia.edu">Email</a></li>
+          </ul>
+          <dl class="title-block" aria-label="About this page">
+            <i class="reg-mark" aria-hidden="true"></i>
+            <div><dt>Sheet</dt><dd>02.2 &middot; SafeScan</dd></div>
+            <div><dt>Drawn by</dt><dd>Maria Showalter</dd></div>
+            <div><dt>Set in</dt><dd>Mona Sans</dd></div>
+            <div><dt>Built with</dt><dd>Vite, TypeScript, three.js</dd></div>
+            <div><dt>Revised</dt><dd>December 2026</dd></div>
+            <div><dt>Design system</dt><dd><a class="sys-link" href="../../system/">How it&rsquo;s built <span aria-hidden="true">&rarr;</span></a><span class="key-hint"> &middot; press <kbd>G</kbd> for the grid</span></dd></div>
+          </dl>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
