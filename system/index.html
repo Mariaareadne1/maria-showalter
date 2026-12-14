@@ -9,9 +9,9 @@
     <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
     <script>document.documentElement.classList.add('js');</script>
-    <script type="module" crossorigin src="../assets/system-0jW1uBga.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/main-Cn1V8O91.js">
-    <link rel="stylesheet" crossorigin href="../assets/main-BksNv0vo.css">
+    <script type="module" crossorigin src="../assets/system-D1b_C0hB.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/main-DZpntT_X.js">
+    <link rel="stylesheet" crossorigin href="../assets/main-CzJVDVv4.css">
     <link rel="stylesheet" crossorigin href="../assets/system-page-CXb504TC.css">
   </head>
   <body>
@@ -144,7 +144,7 @@
           <header class="chapter"><p class="chapter-no" aria-hidden="true">07</p><h2 id="s-space">Space and shape</h2></header>
           <div class="sys-prose">
             <p>Spacing comes in 4px steps, and large spacing is counted in cells of the graph paper: a section opens on 120px of space, one major cell, instead of a rule or a number; rows of projects are three cells apart, and a short section like the hello on the home page keeps closer, two cells. Shapes are square, with one exception: pictures and clips get 4px corners and a hairline edge, which is enough to set them off without a box around them.</p>
-            <p>Long pages keep a side panel: Making, the Playground and Work list their parts in a column that stays in view and marks the one you&rsquo;re reading. On Work it has two groups, the projects on the page and the case studies, which leave for their own pages. On a phone it turns into one row you can swipe.</p>
+            <p>Long pages keep a side panel: Making, the Playground and Work list their parts in a column that stays in view and marks the one you&rsquo;re reading. On Work it has two groups, the projects on the page and the case studies, which leave for their own pages; the Case studies heading jumps to the folders. On a phone it turns into one row you can swipe.</p>
           </div>
           <ul class="sys-space" aria-label="Spacing steps">
             <li style="--w: var(--s-1)"><i></i><code>4</code></li>
@@ -203,16 +203,19 @@
               <tr><th scope="row">Link with &rarr;</th><td>Arrow steps 4px right</td><td>&mdash;</td><td>As above</td></tr>
               <tr><th scope="row">Link with &nearr;</th><td>Arrow steps up and out</td><td>&mdash;</td><td>As above</td></tr>
               <tr><th scope="row">Project</th><td>Picture lifts 1.2%, clip plays</td><td>Picture settles to 99.4%, then grows into its quick view</td><td>The ring, and the clip plays</td></tr>
+              <tr><th scope="row">Case-study folder</th><td>The edge it crosses dents and wobbles; the picture rises, the flap tips back</td><td>Squashes, then the flap opens and the case study loads</td><td>A small bump, and the ring</td></tr>
               <tr><th scope="row">Quick view</th><td>Links thicken, arrows step</td><td>Close fills with ink</td><td>Starts on Close; Esc shrinks it back into the card</td></tr>
               <tr><th scope="row">Button</th><td>Underline or ink fill</td><td>Shrinks to 97% for 90ms</td><td>The ring</td></tr>
               <tr><th scope="row">The butterfly</th><td>Holds still so you can reach it</td><td>Startles and says something, in a speech bubble</td><td>The ring follows it as it flies</td></tr>
-              <tr><th scope="row">Clouds by the bio</th><td>The cursor turns into a small plus</td><td>A drag draws a cloud; a click or a tap leaves a small one; on a phone, hold, then drag</td><td>&ldquo;Add one&rdquo; adds a cloud</td></tr>
+              <tr><th scope="row">A case-study demo</th><td>A choice&rsquo;s edge turns to ink</td><td>Shrinks to 97%, and the demo answers</td><td>The ring; when it finishes, focus moves to Start over</td></tr>
+              <tr><th scope="row">Clouds by the bio</th><td>The cursor turns into a small plus</td><td>A drag draws a cloud; a click or a tap leaves a small one; on a phone, hold, then drag</td><td>&ldquo;Add a cloud&rdquo; shows when it has focus and adds one</td></tr>
             </tbody>
           </table>
           <div class="sys-prose">
             <p>Every page ends in a title block, like the corner of a drawing: its sheet number, who drew it, what it&rsquo;s set in and built with, and when it was last revised. Its registration mark is the one drafting mark the site keeps from the blueprint version.</p>
             <p>The butterfly on the home page is the one playful thing. Poke it and it answers in a square bubble of paper and ink, a little crosser each time, and a screen reader hears it too. Keep going and it gives in and draws you something. There&rsquo;s no butterfly with reduced motion.</p>
-            <p>The home page keeps one of my interactive designs: the clouds from my Sky Study, around the paragraph that says hello. They&rsquo;re the Sky Study&rsquo;s own clouds, built from your stroke and lit the same way, drawn straight onto the paper with no sky behind them. They sit under the words, links still work, and on a phone the page scrolls as usual until you hold a finger still. The rest of the designs are on the Playground.</p>
+            <p>The home page keeps one of my interactive designs: the clouds from my Sky Study, around the paragraph that says hello. They&rsquo;re the Sky Study&rsquo;s own clouds, built from your stroke and lit the same way, drawn straight onto the paper with no sky behind them. The sky starts empty, and nothing points to it except the cursor turning into a plus, so it&rsquo;s something you find. A phone has no cursor, so it gets one short line. Once a cloud is up, the wind carries it slowly to the right with a little rise and fall, and it thins away before it reaches the edge. In dark mode the clouds are moonlit, a third as bright, so the words over them still read. They sit under the words, links still work, and on a phone the page scrolls as usual until you hold a finger still. The rest of the designs are on the Playground.</p>
+            <p>On Work, the case studies sit in folders in a row, each with its picture tucked in and its name on the flap. They wobble like jelly where the pointer crosses them and settle in about a second; a click opens the flap, then the case study. The wobble is a port of the membrane in <a class="sys-link" href="https://github.com/jelly-org/jelly-ui">Jelly UI</a> (MIT, by bmson). With reduced motion they&rsquo;re plain links.</p>
             <p>The ring is 2px of ink, 3px out, and only for the keyboard. Hover effects that move things only apply to pointers that can hover, so on a phone nothing stays lifted after a tap.</p>
           </div>
         </section>
