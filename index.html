@@ -9,8 +9,8 @@
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script>document.documentElement.classList.add('js');</script>
-    <script type="module" crossorigin src="./assets/main-DvRKfqP9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-CgYwqjEW.css">
+    <script type="module" crossorigin src="./assets/main-Dnpt6bK7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CXUDHSmS.css">
   </head>
   <body>
     <header class="masthead" data-fade>
@@ -30,7 +30,6 @@
           <h1 id="hero-title"><span>Maria</span> <span>Showalter</span></h1>
           <span class="intro-rule" aria-hidden="true"></span>
           <p class="roles"><span>design engineer.</span><span>developer.</span></p>
-          <a class="cue" href="#work"><span class="cue-cross" aria-hidden="true"></span><span>Selected work</span><span class="cue-rule" aria-hidden="true"></span></a>
         </article>
         <p class="hint" data-hint aria-hidden="true"><span class="hint-label">Brush the moss</span></p>
       </section>
@@ -73,10 +72,10 @@
               <li class="slide" data-live="https://cassette-study-six.vercel.app" data-name="Cassette Study" aria-roledescription="slide" aria-label="2 of 8: Cassette Study"><div class="slide-frame"><img class="slide-media" src="media/play/cassette-study.webp" alt="" loading="lazy" aria-hidden="true" /><a class="slide-play" href="https://cassette-study-six.vercel.app" data-play>Play it here</a></div></li>
               <li class="slide" data-live="https://meadow-interactive.vercel.app" data-live-own data-name="Meadow" aria-roledescription="slide" aria-label="3 of 8: Meadow"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/meadow.webp" src="media/play/meadow.mp4" aria-hidden="true"></video><a class="slide-play" href="https://meadow-interactive.vercel.app" data-play>Play it here</a></div></li>
               <li class="slide" data-live="https://pond-interactive.vercel.app" data-live-own data-name="Pond" aria-roledescription="slide" aria-label="4 of 8: Pond"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/pond.webp" src="media/play/pond.mp4" aria-hidden="true"></video><a class="slide-play" href="https://pond-interactive.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" aria-roledescription="slide" aria-label="5 of 8: Sky Study"><a class="slide-link" href="https://x.com/AreadneMaria/status/2114859334677254291" aria-label="Sky Study, the video on X"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/sky-study.webp" src="media/play/sky-study.mp4" aria-hidden="true"></video></a></li>
+              <li class="slide" aria-roledescription="slide" aria-label="5 of 8: Sky Study"><div class="slide-link"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/sky-study.webp" src="media/play/sky-study.mp4" aria-hidden="true"></video></div></li>
               <li class="slide" data-live="https://wind-study.vercel.app" data-live-own data-name="Wind Study" aria-roledescription="slide" aria-label="6 of 8: Wind Study"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/wind-study.webp" src="media/play/wind-study.mp4" aria-hidden="true"></video><a class="slide-play" href="https://wind-study.vercel.app" data-play>Play it here</a></div></li>
               <li class="slide" data-live="https://somewhere-else-six.vercel.app" data-live-own data-name="Somewhere Else" aria-roledescription="slide" aria-label="7 of 8: Somewhere Else"><div class="slide-frame"><video class="slide-media" muted loop playsinline preload="none" poster="media/play/somewhere-else.webp" src="media/play/somewhere-else.mp4" aria-hidden="true"></video><a class="slide-play" href="https://somewhere-else-six.vercel.app" data-play>Play it here</a></div></li>
-              <li class="slide" aria-roledescription="slide" aria-label="8 of 8: Matcha Machine"><a class="slide-link" href="https://x.com/AreadneMaria/status/2110369180641853903" aria-label="Matcha Machine, the video on X"><video class="slide-media" data-fit="contain" style="background: #f9f9f9" muted loop playsinline preload="none" poster="media/play/matcha-machine.webp" src="media/play/matcha-machine.mp4" aria-hidden="true"></video></a></li>
+              <li class="slide" aria-roledescription="slide" aria-label="8 of 8: Matcha Machine"><div class="slide-link"><video class="slide-media" data-fit="contain" style="background: #f9f9f9" muted loop playsinline preload="none" poster="media/play/matcha-machine.webp" src="media/play/matcha-machine.mp4" aria-hidden="true"></video></div></li>
             </ul>
             <button type="button" class="stage-step stage-step--prev" data-step="-1" aria-label="Previous design">&larr;</button>
             <button type="button" class="stage-step stage-step--next" data-step="1" aria-label="Next design">&rarr;</button>
@@ -127,7 +126,9 @@
           </header>
           <div class="recent-grid">
             <figure class="recent-video">
-              <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/b-5tPqQn-SM" title="Algorave: a 12-minute live coding set" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen; compute-pressure"></iframe></div>
+              <!-- The set itself, hosted here (public/media/recent/): it plays on the page with the browser's own
+                   controls, sound and full screen, and only downloads once it's played. -->
+              <div class="frame"><video controls playsinline preload="none" poster="media/recent/algorave-set-poster.webp" src="media/recent/algorave-set.mp4" width="720" height="960" aria-label="Algorave: my 13-minute live coding set, with sound"></video></div>
             </figure>
             <div class="recent-copy">
               <p class="tag">Algorave &middot; live coding</p>
@@ -148,6 +149,15 @@
             <li><a href="https://www.youtube.com/@Mariaareadne1">YouTube</a></li>
             <li><a href="mailto:m.showalter@columbia.edu">Email</a></li>
           </ul>
+          <dl class="title-block" aria-label="About this page">
+            <i class="reg-mark" aria-hidden="true"></i>
+            <div><dt>Sheet</dt><dd>01 &middot; Home</dd></div>
+            <div><dt>Drawn by</dt><dd>Maria Showalter</dd></div>
+            <div><dt>Set in</dt><dd>Mona Sans</dd></div>
+            <div><dt>Built with</dt><dd>Vite, TypeScript, three.js</dd></div>
+            <div><dt>Revised</dt><dd>December 2026</dd></div>
+            <div><dt>Design system</dt><dd><a class="sys-link" href="system/">How it&rsquo;s built <span aria-hidden="true">&rarr;</span></a><span class="key-hint"> &middot; press <kbd>G</kbd> for the grid</span></dd></div>
+          </dl>
         </footer>
       </div>
     </main>
