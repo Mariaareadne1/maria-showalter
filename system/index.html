@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-page="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="How Maria Showalter turned many iterations of her portfolio into one design system: the rules, the tokens, the motion and the interactions." />
+    <title>Design system — Maria Showalter</title>
+    <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <script>document.documentElement.classList.add('js');</script>
+    <script type="module" crossorigin src="../assets/system-Sk6YSQ4t.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/main-DvRKfqP9.js">
+    <link rel="stylesheet" crossorigin href="../assets/main-CgYwqjEW.css">
+    <link rel="stylesheet" crossorigin href="../assets/system-page-BN3_k5d5.css">
+  </head>
+  <body>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <header class="masthead" data-fade>
+        <a class="masthead-mark home" href="../" aria-label="Maria Showalter, home"><span class="mark-full" aria-hidden="true">Maria Showalter</span><span class="mark-short" aria-hidden="true">MS</span></a>
+        <span class="masthead-rule" aria-hidden="true"></span>
+        <nav class="topnav" aria-label="Primary">
+          <a href="../work/"><span class="nav-no" aria-hidden="true">01</span>Work</a>
+          <a href="../playground/"><span class="nav-no" aria-hidden="true">02</span>Playground</a>
+          <a href="../art/"><span class="nav-no" aria-hidden="true">03</span>Making</a>
+          <a href="../about/"><span class="nav-no" aria-hidden="true">04</span>About</a>
+        </nav>
+      </header>
+    <main class="sub sys">
+      <div class="page">
+        <header class="sub-head">
+          <p class="kicker" data-rise style="--i:0">Case study</p>
+          <h1 data-rise style="--i:1">A design system for this site</h1>
+          <p class="sub-lede" data-rise style="--i:2">Four looks in four weeks left the site with a direction but no rules. This is how I turned what survived into a system: the tokens, the motion, the interactions, and a checklist for everything I add next.</p>
+        </header>
+
+        <section class="sys-lead" aria-label="About this project">
+        <dl class="sys-facts">
+          <div><dt>Role</dt><dd>Design and build, solo</dd></div>
+          <div><dt>When</dt><dd>November&ndash;December 2026</dd></div>
+          <div><dt>Built with</dt><dd>Vite, TypeScript, three.js, CSS custom properties, Playwright</dd></div>
+          <div><dt>Lives in</dt><dd>A rulebook in the site&rsquo;s code, and this page</dd></div>
+        </dl>
+        </section>
+
+        <!-- ============================================================ 1. how it got here -->
+        <section class="sys-section" aria-labelledby="s-history">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">01</p><h2 id="s-history">How it got here</h2></header>
+          <div class="sys-prose">
+            <p>The site started as a single object: a moss sculpture you can brush with the pointer. Everything around it changed four times. Each pass kept something from the last one and left something behind in the code.</p>
+          </div>
+          <ol class="sys-eras">
+            <li><figure><img src="../media/system/era-glass.webp" alt="The first version: a glass name card with a serif name floating beside a moss-covered ring on a warm grey ground" width="1440" height="900" loading="lazy" /><figcaption><strong>Glass</strong> November 17. A frosted name card over the sculpture, serif type, a warm grey room.</figcaption></figure></li>
+            <li><figure><img src="../media/system/era-blueprint.webp" alt="The second version: the name in spaced monospace capitals over a sweep of moss, with survey lines and small labels" width="1440" height="900" loading="lazy" /><figcaption><strong>Blueprint</strong> November 18. Monospace capitals, survey contours on the moss, drafting marks.</figcaption></figure></li>
+            <li><figure><img src="../media/system/era-editorial.webp" alt="The third version: a Selected work section in monospace capitals, with project pictures on beige tiles and a large cropped numeral" width="1440" height="900" loading="lazy" /><figcaption><strong>Editorial</strong> November 20. Numbered chapters, beige tiles behind every picture, one big cropped numeral.</figcaption></figure></li>
+            <li><figure><img src="../media/system/era-now.webp" alt="The current version: the name set wide and light on white, a line about the work on the right, and the moss sculpture across the lower half" width="1440" height="900" loading="lazy" /><figcaption><strong>Blueprint White</strong> December 11, after trying seven directions on one renderer. Mona Sans on white, with a dark mode.</figcaption></figure></li>
+          </ol>
+        </section>
+
+        <!-- ============================================================ 2. the problem -->
+        <section class="sys-section" aria-labelledby="s-audit">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">02</p><h2 id="s-audit">What the iterations left behind</h2></header>
+          <div class="sys-prose">
+            <p>The newest look sat on top of the older ones as overrides. It looked right, but nothing told the next addition what to be. Before writing any rules I counted what was actually in the styles.</p>
+          </div>
+          <table class="sys-table sys-audit">
+            <caption class="sr">Audit of the styles, before and after the system</caption>
+            <thead><tr><th scope="col">In the styles</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Transition durations</th><td>17 different values, 0.2s to 1.6s</td><td>5 speeds</td></tr>
+              <tr><th scope="row">Corner radii</th><td>10, from 1px to 40px</td><td>3: square, 4px for pictures, round for dots</td></tr>
+              <tr><th scope="row">Text sizes between 12 and 18px</th><td>9, some half a pixel apart</td><td>5 roles</td></tr>
+              <tr><th scope="row">Focus rings</th><td>3 styles, in two colours</td><td>1</td></tr>
+              <tr><th scope="row">Focus ring contrast in dark mode</th><td>2.8:1 (the old moss green)</td><td>13:1</td></tr>
+              <tr><th scope="row">Label grey on the sheet</th><td>4.3:1 light, 4.5:1 dark: under AA</td><td>4.6:1 and 4.7:1</td></tr>
+              <tr><th scope="row">Press feedback</th><td>On one control</td><td>On every button and project</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============================================================ 3. principles -->
+        <section class="sys-section" aria-labelledby="s-idea">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">03</p><h2 id="s-idea">The idea</h2></header>
+          <p class="blurb sys-blurb">A white room with one living object in it, ruled like a drafting sheet.</p>
+          <ol class="sys-rules">
+            <li><h3>Colour comes from the work</h3><p>The moss, the project pictures and the clips carry all the colour. Links, buttons, rules and labels are ink. There is no accent colour; emphasis is weight, size or an underline.</p></li>
+            <li><h3>Motion is earned</h3><p>The world and the hero are slow, and only there. Everything else answers the pointer at once, or doesn&rsquo;t move at all.</p></li>
+            <li><h3>The ground is ruled</h3><p>Everything sits on one faint sheet of graph paper. It never moves; it&rsquo;s what the moving things are measured against.</p></li>
+            <li><h3>One of everything</h3><p>One face, one focus ring, one underline, one arrow behaviour, one way to show a picture. Something new reuses them before it invents its own.</p></li>
+          </ol>
+        </section>
+
+        <!-- ============================================================ 4. colour -->
+        <section class="sys-section" aria-labelledby="s-colour">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">04</p><h2 id="s-colour">Colour</h2></header>
+          <div class="sys-prose">
+            <p>Two modes, each a complete set of six values. These swatches read the live values, so switching to dark in the bar changes them. Every text pair passes WCAG AA in both.</p>
+          </div>
+          <ul class="sys-swatches">
+            <li style="--sw: var(--paper)"><span class="sys-chip"></span><code>--paper</code><span>the room</span></li>
+            <li style="--sw: var(--sheet)"><span class="sys-chip"></span><code>--sheet</code><span>the sections</span></li>
+            <li style="--sw: var(--ink)"><span class="sys-chip"></span><code>--ink</code><span>titles, links, focus</span></li>
+            <li style="--sw: var(--ink-2)"><span class="sys-chip"></span><code>--ink-2</code><span>reading text</span></li>
+            <li style="--sw: var(--ink-3)"><span class="sys-chip"></span><code>--ink-3</code><span>labels and dates</span></li>
+            <li style="--sw: var(--rule)"><span class="sys-chip"></span><code>--rule</code><span>hairlines</span></li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ 4b. the graph paper -->
+        <section class="sys-section" aria-labelledby="s-grid">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">05</p><h2 id="s-grid">The graph paper</h2></header>
+          <div class="sys-prose">
+            <p>The one pattern on the site, and where the name Blueprint comes from. A drafting sheet is ruled under everything, fixed to the window, so the sculpture stands on it like a model on a drafting table. The sections are plain sheets laid over it.</p>
+            <p>It&rsquo;s drawn three times, and the three have to meet exactly: the page&rsquo;s background, the world behind the sculpture, and the veil the world fades under as you scroll. All three read one definition: a 24px cell, a heavier line every fifth, and ink at only a few percent.</p>
+          </div>
+          <figure class="sys-grid">
+            <div class="sys-grid-sheet" aria-hidden="true"><span class="sys-grid-cell">24</span><span class="sys-grid-major">120</span></div>
+            <figcaption>Shown here three times stronger than on the page. Dark mode rules it a little heavier, because light lines on a dark ground read weaker.</figcaption>
+          </figure>
+        </section>
+
+        <!-- ============================================================ 5. type -->
+        <section class="sys-section" aria-labelledby="s-type">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">06</p><h2 id="s-type">Type</h2></header>
+          <div class="sys-prose">
+            <p>One face, Mona Sans, in ten sizes. Display sizes use its width axis, set wide and light; text sizes sit at normal width. Sentence case everywhere: the spaced capitals of the blueprint version are gone.</p>
+          </div>
+          <ul class="sys-type">
+            <li><code>--t-page</code><span class="sys-spec" style="font: var(--display-weight) var(--t-page)/1 var(--font-display); font-stretch: var(--display-width)">Moss and ink</span></li>
+            <li><code>--t-section</code><span class="sys-spec" style="font: var(--display-weight) var(--t-section)/1.04 var(--font-display); font-stretch: var(--display-width)">Selected work</span></li>
+            <li><code>--t-statement</code><span class="sys-spec" style="font: var(--display-weight) var(--t-statement)/1.28 var(--font-display); font-stretch: var(--display-width)">A sentence set large</span></li>
+            <li><code>--t-title</code><span class="sys-spec" style="font: 600 var(--t-title)/1.3 var(--font-text)">A project&rsquo;s name</span></li>
+            <li><code>--t-body</code><span class="sys-spec" style="font: 400 var(--t-body)/1.5 var(--font-text); color: var(--ink-2)">Reading text, at about sixty-five characters a line.</span></li>
+            <li><code>--t-line</code><span class="sys-spec" style="font: 400 var(--t-line)/1.55 var(--font-text); color: var(--ink-2)">The one line under a project&rsquo;s name.</span></li>
+            <li><code>--t-ui</code><span class="sys-spec" style="font: 500 var(--t-ui)/1 var(--font-text)">Links and buttons</span></li>
+            <li><code>--t-small</code><span class="sys-spec" style="font: 450 var(--t-small)/1.4 var(--font-text); color: var(--ink-3)">Labels, dates, credits &middot; 2026</span></li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ 6. space and shape -->
+        <section class="sys-section" aria-labelledby="s-space">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">07</p><h2 id="s-space">Space and shape</h2></header>
+          <div class="sys-prose">
+            <p>Spacing comes in 4px steps. A section opens on space, 96 to 136px, instead of a rule or a number. Shapes are square, with one exception: pictures and clips get 4px corners and a hairline edge, so they sit on the page rather than in a box.</p>
+          </div>
+          <ul class="sys-space" aria-label="Spacing steps">
+            <li style="--w: var(--s-1)"><i></i><code>4</code></li>
+            <li style="--w: var(--s-2)"><i></i><code>8</code></li>
+            <li style="--w: var(--s-3)"><i></i><code>12</code></li>
+            <li style="--w: var(--s-4)"><i></i><code>16</code></li>
+            <li style="--w: var(--s-5)"><i></i><code>24</code></li>
+            <li style="--w: var(--s-6)"><i></i><code>32</code></li>
+            <li style="--w: var(--s-7)"><i></i><code>48</code></li>
+            <li style="--w: var(--s-8)"><i></i><code>64</code></li>
+            <li style="--w: var(--s-9)"><i></i><code>96</code></li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ 7. motion -->
+        <section class="sys-section" aria-labelledby="s-motion">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">08</p><h2 id="s-motion">Motion</h2></header>
+          <div class="sys-prose">
+            <p>Seventeen durations became five speeds and three curves. The fast ones answer you; the slow ones belong to the world. Press a speed to watch the dot travel at it.</p>
+          </div>
+          <ul class="sys-motion">
+            <li><button type="button" data-dur="--dur-press" data-ease="--ease-press">Press <span>90ms</span></button><span class="sys-track"><i></i></span><p>A press lands at once.</p></li>
+            <li><button type="button" data-dur="--dur-hover" data-ease="--ease-soft">Hover <span>180ms</span></button><span class="sys-track"><i></i></span><p>Colour and underline answer the pointer.</p></li>
+            <li><button type="button" data-dur="--dur-move" data-ease="--ease-out">Move <span>420ms</span></button><span class="sys-track"><i></i></span><p>Arrows and pictures travel a little.</p></li>
+            <li><button type="button" data-dur="--dur-enter" data-ease="--ease-out">Enter <span>1000ms</span></button><span class="sys-track"><i></i></span><p>A page&rsquo;s parts arrive, once.</p></li>
+            <li><button type="button" data-dur="--dur-scene" data-ease="--ease-soft">Scene <span>1400ms</span></button><span class="sys-track"><i></i></span><p>The hero and the world, only there.</p></li>
+          </ul>
+          <ul class="sys-rules sys-rules--small">
+            <li><h3>Answer at once</h3><p>Hover and press start within a frame. Only the settling is slow.</p></li>
+            <li><h3>Move only what takes you somewhere</h3><p>An arrow steps 4px toward where it leads. A picture lifts 1.2%, because it&rsquo;s the thing you&rsquo;ll open.</p></li>
+            <li><h3>Frequent things don&rsquo;t animate</h3><p>The light and dark switch, the nav and the bar change at once. Motion you see twenty times a visit becomes friction.</p></li>
+            <li><h3>Nothing loops but the world</h3><p>No pulsing, no marquees. A project&rsquo;s clip plays only while you point at it.</p></li>
+            <li><h3>Reduced motion</h3><p>Nothing travels or scales. Fades stay, at the hover speed, and the world holds still.</p></li>
+          </ul>
+        </section>
+
+        <!-- ============================================================ 8. interaction -->
+        <section class="sys-section" aria-labelledby="s-interaction">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">09</p><h2 id="s-interaction">Interaction</h2></header>
+          <div class="sys-prose">
+            <p>Every interactive thing on the site is one of a handful of kinds, and each kind behaves the same everywhere. Try them here, with a pointer and with the Tab key.</p>
+          </div>
+          <div class="sys-try">
+            <p><a class="sys-link" href="#s-interaction">A text link</a></p>
+            <p><a class="more" href="#s-interaction">A link to a page <span aria-hidden="true">&rarr;</span></a></p>
+            <p class="links"><a href="#s-interaction">A link elsewhere <span aria-hidden="true">&nearr;</span></a></p>
+            <p><button type="button" class="sys-button">A button</button></p>
+          </div>
+          <table class="sys-table">
+            <caption class="sr">How each kind of control behaves</caption>
+            <thead><tr><th scope="col">Kind</th><th scope="col">Hover</th><th scope="col">Press</th><th scope="col">Keyboard focus</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Text link</th><td>Underline thickens from 1 to 2px</td><td>&mdash;</td><td>Thick underline and the ring</td></tr>
+              <tr><th scope="row">Link with &rarr;</th><td>Arrow steps 4px right</td><td>&mdash;</td><td>As above</td></tr>
+              <tr><th scope="row">Link with &nearr;</th><td>Arrow steps up and out</td><td>&mdash;</td><td>As above</td></tr>
+              <tr><th scope="row">Project</th><td>Picture lifts 1.2%, clip plays</td><td>Picture settles to 99.4%</td><td>The ring</td></tr>
+              <tr><th scope="row">Button</th><td>Underline or ink fill</td><td>Shrinks to 97% for 90ms</td><td>The ring</td></tr>
+            </tbody>
+          </table>
+          <div class="sys-prose">
+            <p>The ring is 2px of ink, 3px out, and only for the keyboard. Hover effects that move things only apply to pointers that can hover, so on a phone nothing stays lifted after a tap.</p>
+          </div>
+        </section>
+
+        <!-- ============================================================ 9. adding to it -->
+        <section class="sys-section" aria-labelledby="s-adding">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">10</p><h2 id="s-adding">Adding to it</h2></header>
+          <div class="sys-prose">
+            <p>The system is only useful if the next thing follows it. Every addition, whether I make it or an AI assistant does, goes through the same seven steps. The repository&rsquo;s instructions file points there first.</p>
+          </div>
+          <ol class="sys-steps">
+            <li><strong>Reuse first.</strong> A project row, a section, a link: use the pattern that exists.</li>
+            <li><strong>Tokens only.</strong> No raw sizes, durations or new colours. A missing value is added to the system, with what it&rsquo;s for.</li>
+            <li><strong>Both modes.</strong> Light and dark.</li>
+            <li><strong>Every state.</strong> Hover, press, keyboard focus, reduced motion.</li>
+            <li><strong>A phone.</strong> 390px wide.</li>
+            <li><strong>The tests.</strong> Playwright for every page, Vitest for the logic.</li>
+            <li><strong>This page.</strong> A new value or pattern shows up here.</li>
+          </ol>
+        </section>
+
+        <!-- ============================================================ 10. learned and next -->
+        <section class="sys-section" aria-labelledby="s-learned">
+          <header class="chapter"><p class="chapter-no" aria-hidden="true">11</p><h2 id="s-learned">What I learned, and what&rsquo;s next</h2></header>
+          <ul class="sys-rules sys-rules--small">
+            <li><h3>Audit before you write rules</h3><p>Counting what was really in the styles made the rules obvious. Seventeen durations clustered into five without forcing.</p></li>
+            <li><h3>Looks hide contrast bugs</h3><p>The labels and the dark-mode focus ring both looked fine and both failed AA. A number caught them; my eye didn&rsquo;t.</p></li>
+            <li><h3>Fewer moving parts feel faster</h3><p>Taking motion off the things used most made the site feel quicker, not plainer.</p></li>
+            <li><h3>Next</h3><p>A contrast check in the test suite, moving the oldest style layers fully onto tokens, and writing down the world&rsquo;s own motion: how the moss grows in and answers the pointer.</p></li>
+          </ul>
+          <p class="sys-credit">Read alongside: Maria Alejandra T&eacute;llez on <a class="sys-link" href="https://www.mariaalejandratellez.com/portfolio-item/case-study-building-my-portfolio-design-system/">building her portfolio&rsquo;s design system <span aria-hidden="true">&nearr;</span></a>, Linear on <a class="sys-link" href="https://linear.app/now/how-we-redesigned-the-linear-ui">redesigning its interface <span aria-hidden="true">&nearr;</span></a>, and <a class="sys-link" href="https://rauno.me/craft/interaction-design">Invisible details of interaction design <span aria-hidden="true">&nearr;</span></a>.</p>
+        </section>
+
+        <footer class="site-foot">
+          <a class="sign" href="../">Maria Showalter</a>
+          <ul class="contact">
+            <li><a href="https://github.com/Mariaareadne1">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/maria-showalter-16a905240/">LinkedIn</a></li>
+            <li><a href="https://x.com/AreadneMaria">X</a></li>
+            <li><a href="https://www.youtube.com/@Mariaareadne1">YouTube</a></li>
+            <li><a href="mailto:m.showalter@columbia.edu">Email</a></li>
+          </ul>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
