@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>see-through · A skill for Claude Code</title>
+<meta name="description" content="A Claude skill that builds small gadgets as real 3D objects in clear 90s plastic or polished chrome. Turn them, press their buttons and take them apart.">
+<meta property="og:title" content="see-through · A skill for Claude Code">
+<meta property="og:description" content="Name a gadget in one line, and Claude builds it in clear plastic, inside and out.">
+<meta property="og:image" content="assets/tape-player.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='7' width='24' height='18' rx='5' fill='%23dfe8ee' stroke='%23303438' stroke-width='2'/%3E%3Ccircle cx='12' cy='16' r='3' fill='none' stroke='%23303438' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='16' r='3' fill='none' stroke='%23303438' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz@1,6..72&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="toc" aria-label="Contents">
+  <a class="mark" href="#top" aria-label="see-through, top of page"><span class="lens"></span></a>
+  <ol class="toc-main">
+    <li><a href="#top" class="on">see-through</a></li>
+    <li><a href="#gadgets">Gadgets</a></li>
+    <li><a href="https://github.com/Mariaareadne1/see-through">Source</a></li>
+  </ol>
+  <ol class="toc-sections">
+    <li><a href="#inside">The inside is the point</a></li>
+    <li><a href="#prompt">Writing a prompt</a></li>
+    <li><a href="#process">What Claude does</a></li>
+    <li><a href="#real">What makes it look real</a></li>
+    <li><a href="#gadgets">Seven gadgets, up close</a></li>
+    <li><a href="#chrome">When it isn't clear</a></li>
+    <li><a href="#apart">Taking it apart</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#limits">Limits</a></li>
+    <li><a href="#questions">Questions</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+  <header class="head">
+    <p class="byline"><b>see-through</b> · a skill for Claude Code</p>
+    <a class="gh" href="https://github.com/Mariaareadne1/see-through" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+  </header>
+
+  <p class="lede">Name a gadget in one line, and Claude builds it in clear plastic, <em>inside and out</em>.</p>
+
+  <div class="strip" aria-label="The seven example gadgets">
+    <a href="#g-pager"><img src="assets/pager.webp" alt="Pager"></a>
+    <a href="#g-tape-player"><img src="assets/tape-player.webp" alt="Tape player"></a>
+    <a href="#g-handheld"><img src="assets/handheld.webp" alt="Handheld console"></a>
+    <a href="#g-calculator"><img src="assets/calculator.webp" alt="Calculator"></a>
+    <a href="#g-camera"><img src="assets/camera.webp" alt="Camera"></a>
+    <a href="#g-pocket-radio"><img src="assets/pocket-radio.webp" alt="Pocket radio"></a>
+    <a href="#g-headphones"><img src="assets/headphones.webp" alt="Headphones"></a>
+  </div>
+
+  <p class="meta"><code>/see-through</code> · <a href="#gadgets">7 gadgets, all live</a> · <a href="https://github.com/Mariaareadne1">by Mariaareadne1</a> · 13 December 2026 · <a href="#install">Install ↓</a></p>
+
+  <p>For a few years in the late 90s, gadgets came in clear plastic. You could see the board, the battery, the gears and the little motor that made a pager buzz. It was the most honest way to sell a machine: here is everything, and here is how it fits together.</p>
+  <p>see-through is a skill for Claude Code that builds that kind of object. You name a gadget, and Claude works out what is really inside it, lays every part out at its true size, and builds it as a live 3D object in one HTML file. You can turn it over, press its buttons, take it apart, and hover any part to read what it does.</p>
+
+  <figure class="hero">
+    <div class="frame">
+      <iframe src="gadgets/tape-player.html" title="A live clear cassette player: drag to turn, press its keys" loading="eager" allow="autoplay"></iframe>
+      <button class="wake" type="button" aria-label="Load the live cassette player"><img src="assets/tape-player.webp" alt=""><span>Click to load the live player</span></button>
+    </div>
+    <aside class="margin hints" aria-label="Controls">
+      <p>Drag to turn</p>
+      <p><kbd>W</kbd> play</p>
+      <p><kbd>T</kbd> stop, eject</p>
+      <p><kbd>O</kbd> door</p>
+      <p><kbd>C</kbd> tape</p>
+      <p><kbd>X</kbd> apart</p>
+    </aside>
+  </figure>
+
+  <p>This is a personal cassette player. It came from one line, <code>/see-through a clear 90s walkman I can take apart, the buttons should work</code>, and Claude working on its own.<sup class="n" id="r1"><a href="#n1">1</a></sup></p>
+  <aside class="note" id="n1"><sup>1</sup> About forty minutes, in three rounds of screenshots and fixes. Nothing was drawn or modelled by hand.</aside>
+  <p>Press <kbd>C</kbd> to load a tape and <kbd>W</kbd> to play it: the head comes up to the tape, the pinch roller closes on the capstan, and the spindles, gears and flywheel turn while the tape moves from one pack to the other. Open the <b>Parts</b> list to light up each piece, or slide to <b>Exploded</b> to see the deck plate, the gear train and the motor behind it.</p>
+
+  <section id="inside">
+    <h2>The inside is the point <span class="num">01</span></h2>
+    <p>The skill rests on one idea, written at the top of its instructions:</p>
+    <blockquote><p>The object is the explanation.</p><cite>SKILL.md</cite></blockquote>
+    <p>A clear case only works if what it shows is true. A pager has a cell, a board, a decoder chip, a buzzer, an LCD and a light; it has no hard drive. So before any geometry, Claude writes a <em>truth list</em>, with the real size in millimetres, how the thing is built and what each control does, and a <em>part inventory</em> of forty to eighty items: what holds each part, what connects to it, and what is printed on it.<sup class="n" id="r2"><a href="#n2">2</a></sup></p>
+    <aside class="note" id="n2"><sup>2</sup> Each answer is usually another part. A battery needs a spring, a leaf contact and two wires soldered to the board. That is how a gadget gets dense without padding.</aside>
+    <p>Then it invents the model. Every gadget gets a made-up code, like <code>TP-090</code> or <code>HX-98</code>, and a plain name. No real brands or logos go on it, even if you name one.</p>
+  </section>
+
+  <section id="prompt">
+    <h2>Writing a prompt <span class="num">02</span></h2>
+    <p>Name a real kind of object and say what should work. Claude does the research, picks the parts and decides what each button does.</p>
+    <dl class="words">
+      <dt>should work</dt><dd>Say which controls matter. Each gets a real job: a key latches, a dial clicks round, a screen runs.</dd>
+      <dt>clear, smoke, grape</dt><dd>The finish. Icy clear is the default; there are eight 90s colours.</dd>
+      <dt>chrome</dt><dd>For objects that were never clear. The case becomes polished metal, and the exploded view shows the inside.</dd>
+    </dl>
+    <ul class="prompts">
+      <li><span>Name the object</span><code>/see-through a clear 90s walkman I can take apart, the buttons should work</code></li>
+      <li><span>Pick a colour</span><code>/see-through one of those see-through purple handheld consoles from the late 90s, the d-pad and buttons should work and the screen should show something</code></li>
+      <li><span>Give it logic</span><code>/see-through a clear pocket calculator with the board and solar cell visible, the keys should do real maths</code></li>
+      <li><span>Go chrome</span><code>/see-through a chrome 35mm rangefinder film camera, the shutter, advance lever and dials should work</code></li>
+    </ul>
+    <p>You don't always need the command. The skill's description covers requests to show how a small device works inside, a clear or chrome version of something, an exploded view or a toy you can click, so Claude reaches for it on its own.</p>
+  </section>
+
+  <section id="process">
+    <h2>What Claude does <span class="num">03</span></h2>
+    <p>Between your line and the finished page, Claude works through a fixed order. Most of the quality is decided before any geometry exists.</p>
+    <ol class="steps">
+      <li><b>Know the real object.</b> A truth list of sizes, construction and controls, from teardowns and manuals.</li>
+      <li><b>List the parts.</b> Forty to eighty, grouped into case, structure, mechanism, electronics, controls, and fixings and print.</li>
+      <li><b>Invent the model.</b> A made-up code and a plain name; no brands.</li>
+      <li><b>Lay it out to the millimetre.</b> From the back: shell, cell and contacts, board and its parts, screen, keys, front shell.</li>
+      <li><b>Dress the outside.</b> A wordmark, labels, tick rings, a ruler, frames round every window, screws, a serial sticker on the back.</li>
+      <li><b>Make it work.</b> Every control does something you can see or hear.</li>
+      <li><b>Check it like a critic.</b> Screenshots assembled, turned, from the back, exploded, pressed and zoomed in four quarters, then another round of fixes.</li>
+    </ol>
+    <p>A gadget is one script that the kit turns into one page. Here is the start of the calculator's key handling; the display, the sound and the parts list all read the same small model.</p>
+    <pre class="code"><span class="file">calculator.js</span><code>g.button(cap, {
+  name: `Key ${k.id}`,
+  group: 'Keys',
+  key: k.key,
+  at: [k.x, k.y, KEY.z],
+  travel: 1.0,
+  explode: ex(30),
+  onPress: () =&gt; pressKey(k),
+});</code></pre>
+  </section>
+
+  <section id="real">
+    <h2>What makes it look real <span class="num">04</span></h2>
+    <p>Every gadget follows the same rules. They are what make it read as an expensive, made thing rather than a render.</p>
+    <dl class="rules">
+      <div><dt>True size</dt><dd>Everything is modelled in millimetres. The plastic absorbs light per millimetre, so a wrong size looks wrong.</dd></div>
+      <div><dt>Real glass</dt><dd>The case refracts what is behind it through its measured thickness. Where the plastic turns the view, you see the dark studio and its strip lights: crisp outlines and chrome lines.</dd></div>
+      <div><dt>Bold, then fine</dt><dd>A 2.5 mm bezel round the window and frames round every opening, then fine rims and print inside them.</dd></div>
+      <div><dt>Readable print</dt><dd>Labels 1.4 to 1.9 mm, a wordmark of 5 to 7 mm, fine print never under 1 mm. The build warns if anything is smaller.</dd></div>
+      <div><dt>Almost no colour</dt><dd>Aluminium, chrome, brass, black and ivory, and one accent: a red record dot, a green light.</dd></div>
+      <div><dt>Nothing empty</dt><dd>Any flat face bigger than 15 mm square gets print, holes, ribs, a frame or texture.</dd></div>
+      <div><dt>Every control works</dt><dd>Keys latch and release, doors swing, dials click, screens run, and each has a sound.</dd></div>
+      <div><dt>Invented models</dt><dd>Made-up codes and names; no brands, logos or trademarks.</dd></div>
+    </dl>
+  </section>
+
+  <section id="gadgets">
+    <h2>Seven gadgets, up close <span class="num">05</span></h2>
+    <p>Each of these came from one line. Open one to play with it; they need a computer with a decent graphics chip.</p>
+    <ul class="gadgets">
+      <li id="g-pager"><a href="gadgets/pager.html"><img src="assets/pager.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/pager.html">Pager</a></h3><p class="sub">PG-003 · c. 1997 · icy clear</p><p><em>The smallest one, and the one the skill copies first.</em> A scrolling LCD, a vibration motor with its eccentric weight, a copper antenna loop and a board of about two hundred parts. <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> keys, <kbd>W</kbd> wheel.</p></div></li>
+      <li id="g-tape-player"><a href="gadgets/tape-player.html"><img src="assets/tape-player.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/tape-player.html">Tape player</a></h3><p class="sub">TP-090 · c. 1996 · icy clear</p><p><em>The reference for readable print and bold mouldings.</em> Latching keys, a door that carries a cassette, a head carriage, a gear train behind the deck and a belt to the flywheel. <kbd>Q</kbd>–<kbd>T</kbd> keys, <kbd>O</kbd> door, <kbd>C</kbd> tape.</p></div></li>
+      <li id="g-handheld"><a href="gadgets/handheld.html"><img src="assets/handheld.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/handheld.html">Handheld console</a></h3><p class="sub">HX-98 · c. 1998 · grape</p><p><em>A screen that is a game.</em> A small platformer with gems and enemies, a D-pad that rocks toward the arm you press, a cartridge in its connector and two AA cells. <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>K</kbd> jump, <kbd>Enter</kbd> start.</p></div></li>
+      <li id="g-calculator"><a href="gadgets/calculator.html"><img src="assets/calculator.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/calculator.html">Calculator</a></h3><p class="sub">CL-80 · c. 1985 · clear</p><p><em>Twenty-five keys that do real 8-digit maths.</em> Repeated equals, percent, memory, and an E when you divide by zero. A clear silicone keypad lets the board show between the keys. Type on your keyboard.</p></div></li>
+      <li id="g-camera"><a href="gadgets/camera.html"><img src="assets/camera.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/camera.html">Rangefinder camera</a></h3><p class="sub">RF-35 · c. 1958 · chrome</p><p><em>A mechanism you can watch, slowed down.</em> The lever winds one frame and cocks the shutter; the curtains cross the gate with a gap set by the speed dial. <kbd>A</kbd> wind, <kbd>S</kbd> shutter, <kbd>D</kbd> speed, <kbd>F</kbd> focus.</p></div></li>
+      <li id="g-pocket-radio"><a href="gadgets/pocket-radio.html"><img src="assets/pocket-radio.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/pocket-radio.html">Pocket radio</a></h3><p class="sub">TR-66 · c. 1963 · chrome</p><p><em>Older parts for an older radio.</em> A brown phenolic board with banded resistors, disc capacitors and metal-can transistors, a 9 V cell, and a tuning dial with a needle and a hum. <kbd>T</kbd> tune, <kbd>V</kbd> volume.</p></div></li>
+      <li id="g-headphones"><a href="gadgets/headphones.html"><img src="assets/headphones.webp" alt="" loading="lazy"></a><div><h3><a href="gadgets/headphones.html">Headphones</a></h3><p class="sub">HP-90 · c. 1996 · clear and chrome</p><p><em>Clear parts on a metal frame.</em> Drivers with their magnets and felt, chrome sliders that size the band, and a volume pod on the coiled cord. <kbd>B</kbd> bass, <kbd>S</kbd> size, <kbd>V</kbd> volume.</p></div></li>
+    </ul>
+    <p>The pattern is the same every time: the right parts, at the right size, with readable print and a job for every control.</p>
+  </section>
+
+  <section id="chrome">
+    <h2>When it isn't clear <span class="num">06</span></h2>
+    <p>Some things were never made of clear plastic: a film camera, a transistor radio, a lighter. Ask for chrome, or let Claude decide from the real object, and the case becomes polished metal that reflects a bright light tent, with a sharp line wherever it bends.<sup class="n" id="r3"><a href="#n3">3</a></sup></p>
+    <aside class="note" id="n3"><sup>3</sup> Chrome only looks like chrome on curves. A flat mirror reflects only the room and goes black, so flat chrome faces quietly become brushed aluminium.</aside>
+    <figure class="still"><img src="assets/camera.webp" alt="The chrome rangefinder camera, with black leatherette and a printed chrome lens." loading="lazy"><figcaption>The rangefinder. Everything inside is still built; the exploded view is how you see it.</figcaption></figure>
+  </section>
+
+  <section id="apart">
+    <h2>Taking it apart <span class="num">07</span></h2>
+    <p>Slide to <b>Exploded</b>, or press <kbd>E</kbd> (<kbd>X</kbd> when a control already uses E), and each part travels along its own path, one after another, so every layer reads on its own. Hover a part, in the scene or in the list, to light it and read what it does.</p>
+    <figure class="still wide"><img src="assets/handheld-apart.webp" alt="The purple handheld console taken apart into its shells, lens, screen, board, cells, door and cartridge." loading="lazy"><figcaption>The handheld console, apart: front shell and lens, screen on its carrier, the board, two AA cells, the back shell, the door and the cartridge.</figcaption></figure>
+  </section>
+
+  <section id="install">
+    <h2>Install <span class="num">08</span></h2>
+    <p>Add the skill to Claude Code with one command:</p>
+    <pre class="cmd"><code>npx skills add Mariaareadne1/see-through -g -a claude-code</code></pre>
+    <p>Or clone it into your skills folder:</p>
+    <pre class="cmd"><code>git clone https://github.com/Mariaareadne1/see-through.git ~/.claude/skills/see-through</code></pre>
+    <p>Then open Claude Code anywhere and name a gadget.<sup class="n" id="r4"><a href="#n4">4</a></sup> Building needs only Node 20; the screenshot checks use Playwright's Chromium.</p>
+    <aside class="note" id="n4"><sup>4</sup> Seven complete examples ship with the skill, and Claude opens the closest one before it starts.</aside>
+  </section>
+
+  <section id="limits">
+    <h2>Limits <span class="num">09</span></h2>
+    <ul class="plain">
+      <li><b>Small objects.</b> Hand-sized gadgets, toys and tools work best, from a wristwatch up to an espresso machine. Not engines, buildings or flat diagrams; for those, try <a href="https://github.com/wheresryan22/anatomy">anatomy</a>.</li>
+      <li><b>No weapons.</b> It explains how they work in plain words, and offers to build something harmless that shows the same idea, like a model rocket.</li>
+      <li><b>Invented models.</b> It won't put real brands or logos on anything.</li>
+      <li><b>It takes a while.</b> Twenty minutes to an hour, most of it spent checking and fixing.</li>
+      <li><b>It needs a GPU.</b> The glass takes several render passes. Phones and older laptops may be slow.</li>
+    </ul>
+  </section>
+
+  <section id="questions">
+    <h2>Questions <span class="num">10</span></h2>
+    <details><summary>Can I edit the result?</summary><p>Yes. A gadget is one script you own, with every size and part named, and the page it builds. Change a number and rebuild.</p></details>
+    <details><summary>Does it work offline?</summary><p>The page loads three.js and fonts from a CDN the first time. Everything else is inside the one HTML file.</p></details>
+    <details><summary>Why no real brands?</summary><p>So the gadgets can be shared and published freely, and so they're honest about being invented. "A clear handheld like the ones from 1998" is fine; a copy of one product is not.</p></details>
+    <details><summary>Where did the glass look come from?</summary><p>It was inspired by Ann Nguyen's see-through CD case, made for TypingMind. The renderer here is new code written from the general ideas. The skill's structure follows Ryan's <a href="https://github.com/wheresryan22/anatomy">anatomy</a>.</p></details>
+  </section>
+
+  <footer class="foot">
+    <p><a href="https://github.com/Mariaareadne1/see-through">Source</a> · <a href="https://github.com/Mariaareadne1/see-through/blob/main/LICENSE">MIT</a> · <a href="https://github.com/Mariaareadne1/see-through/blob/main/ATTRIBUTION.md">Credits</a></p>
+  </footer>
+</main>
+
+<script>
+// Load the live hero only on request on small or touch screens; elsewhere it loads at once.
+const frame = document.querySelector('.hero .frame');
+const wake = frame.querySelector('.wake');
+const iframe = frame.querySelector('iframe');
+if (matchMedia('(max-width: 760px), (pointer: coarse)').matches) {
+  iframe.dataset.src = iframe.src;
+  iframe.removeAttribute('src');
+  frame.classList.add('asleep');
+  wake.addEventListener('click', () => {
+    iframe.src = iframe.dataset.src;
+    frame.classList.remove('asleep');
+  });
+}
+// Light the section you're reading in the index.
+const links = new Map([...document.querySelectorAll('.toc-sections a')].map((a) => [a.getAttribute('href').slice(1), a]));
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    for (const a of links.values()) a.classList.remove('on');
+    links.get(e.target.id)?.classList.add('on');
+  }
+}, { rootMargin: '-8% 0px -82% 0px' });
+for (const id of links.keys()) {
+  const s = document.getElementById(id);
+  if (s) seen.observe(s);
+}
+</script>
+</body>
+</html>

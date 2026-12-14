@@ -7,6 +7,8 @@ GitHub Pages serves this branch at mariashowalter.com. It holds:
   Republish it from there with `sh scripts/publish-launch.sh`, then push this branch.
 - The standalone pieces, which that script leaves alone: `/meadow/`, `/pond/` and `/game-console/`
   (rebuild them with `sh build-apps.sh`), plus `/Strudel/` and `strudel.html`.
+- `/see-through/`: the project site for the see-through skill (Mariaareadne1/see-through). Copy it
+  from that repo's `site/` after running `node scripts/site.mjs` there, leaving out `vercel.json`.
 - The old case studies at `/work/filo/`, `/work/frameflow/` and `/work/iris/`, carried over from `main`.
 
 Wrong addresses show `404.html`. The old site is untouched on `main`. Pages' source branch is set
