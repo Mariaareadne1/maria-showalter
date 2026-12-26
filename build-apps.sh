@@ -1,11 +1,12 @@
 #!/bin/sh
-# Rebuild the open pieces from their own repositories, set up to live at /meadow/, /pond/ and /game-console/.
+# Rebuild the open pieces from their own repositories, set up to live at /meadow/, /pond/, /wind-study/ and /game-console/.
+# VITE_RECORDER=off leaves the record buttons out of Wind Study; the other pieces ignore it.
 # Run from this folder after changing any of them:  sh build-apps.sh
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
-for app in meadow pond; do
+for app in meadow pond wind-study; do
   src="${APPS_DIR:-$HOME/Development}/$app"
-  (cd "$src" && npx vite build --base="/$app/" --outDir "$here/$app" --emptyOutDir --logLevel warn)
+  (cd "$src" && VITE_RECORDER=off npx vite build --base="/$app/" --outDir "$here/$app" --emptyOutDir --logLevel warn)
   echo "built $app from $src ($(git -C "$src" rev-parse --short HEAD))"
 done
 
