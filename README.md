@@ -23,8 +23,8 @@ lives in a separate private repository. Each publish is built there and committe
   patterns the site is built from.
 
 Some folders are separate pieces built from their own repositories and kept between publishes:
-`meadow`, `pond`, `wind-study`, `game-console`, `handheld`, `Strudel`, `see-through` and `work/iris`.
-`build-apps.sh` rebuilds the first four.
+`meadow`, `pond`, `wind-study`, `word-koi`, `game-console`, `handheld`, `Strudel`, `see-through` and `work/iris`.
+`build-apps.sh` rebuilds the first five.
 
 ## Credits
 

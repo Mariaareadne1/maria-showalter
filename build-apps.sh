@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild the open pieces from their own repositories, set up to live at /meadow/, /pond/, /wind-study/ and /game-console/.
+# Rebuild the open pieces from their own repositories, set up to live at /meadow/, /pond/, /wind-study/, /word-koi/ and /game-console/.
 # VITE_RECORDER=off leaves the record buttons out of Wind Study; the other pieces ignore it.
 # Run from this folder after changing any of them:  sh build-apps.sh
 set -e
@@ -9,6 +9,12 @@ for app in meadow pond wind-study; do
   (cd "$src" && VITE_RECORDER=off npx vite build --base="/$app/" --outDir "$here/$app" --emptyOutDir --logLevel warn)
   echo "built $app from $src ($(git -C "$src" rev-parse --short HEAD))"
 done
+
+# Word Koi has three public pages and its own build for them (branch pond-footer).
+src="${APPS_DIR:-$HOME/Development}/word-koi"
+(cd "$src" && npm run --silent build:site >/dev/null)
+rm -rf "$here/word-koi" && cp -R "$src/dist-site" "$here/word-koi"
+echo "built word-koi from $src ($(git -C "$src" rev-parse --short HEAD))"
 
 # Game Console is a Next.js app (pocket-study): its play edition (no recorder) exports as a static site.
 src="${APPS_DIR:-$HOME/Development}/pocket-study"
