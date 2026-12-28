@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>mini DJ</title>
+    <meta name="description" content="A pocket DJ deck you can play in the browser. Mix two loops, or your own songs." />
+    <meta name="theme-color" content="#d9dadb" />
+    <link rel="canonical" href="https://mariashowalter.com/mini-dj/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="mini DJ" />
+    <meta property="og:description" content="A pocket DJ deck you can play in the browser. Mix two loops, or your own songs." />
+    <meta property="og:url" content="https://mariashowalter.com/mini-dj/" />
+    <meta property="og:image" content="https://mariashowalter.com/mini-dj/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Five mini DJ decks in silver, black, magenta, light pink and turquoise" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/mini-dj/assets/index-CsAl5sHg.js"></script>
+    <link rel="stylesheet" crossorigin href="/mini-dj/assets/index-CoYP-HUl.css">
+  </head>
+  <body>
+    <h1 class="hidden">mini DJ, a pocket DJ deck</h1>
+    <canvas id="deck" aria-hidden="true"></canvas>
+    <div id="controls" class="hidden" role="group" aria-label="Deck controls"></div>
+    <footer>
+      <p id="guide" role="status">Loading</p>
+      <div class="row">
+        <button class="song" id="song-a" type="button" title="Choose a song for A"><b>A</b><span>Loading</span></button>
+        <div class="middle">
+          <div id="metals" role="radiogroup" aria-label="Color"></div>
+          <button id="help-open" type="button" aria-label="How to play">?</button>
+        </div>
+        <button class="song" id="song-b" type="button" title="Choose a song for B"><b>B</b><span>Loading</span></button>
+      </div>
+    </footer>
+    <input id="file" type="file" accept="audio/*" class="hidden" tabindex="-1" aria-hidden="true" />
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">How to play</h2>
+      <ul>
+        <li><b>Platters</b> Drag the top to scratch. Push the edge to nudge the beat.</li>
+        <li><b>Speed faders</b> At the far ends. Speed moves the pitch too, like vinyl.</li>
+        <li><b>Four keys</b> Jump to a point in the song and keep the beat. To save a new point, hold cue (or Shift) and press a key.</li>
+        <li><b>Tone</b> Left takes out the highs, right takes out the lows.</li>
+        <li><b>Cue</b> Hear that side alone, wherever the crossfader is.</li>
+        <li><b>Your songs</b> Press A or B below, or drop a file on the deck. Songs stay on your device.</li>
+      </ul>
+      <table class="shortcuts">
+        <thead><tr><th scope="col">Keyboard</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Play</th><td>Q</td><td>P</td></tr>
+          <tr><th scope="row">Cue</th><td>W</td><td>O</td></tr>
+          <tr><th scope="row">Points</th><td>1 2 3 4</td><td>7 8 9 0</td></tr>
+          <tr><th scope="row">Nudge</th><td>A S</td><td>K L</td></tr>
+          <tr><th scope="row">Speed</th><td>Z X</td><td>N M</td></tr>
+          <tr><th scope="row">Tone</th><td>E R</td><td>U I</td></tr>
+          <tr><th scope="row">Crossfader</th><td>←</td><td>→</td></tr>
+        </tbody>
+      </table>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </body>
+</html>
