@@ -17,13 +17,14 @@
     <meta property="og:image:alt" content="Five mini DJ decks in silver, black, magenta, light pink and turquoise" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="/mini-dj/assets/index-CsAl5sHg.js"></script>
-    <link rel="stylesheet" crossorigin href="/mini-dj/assets/index-CoYP-HUl.css">
+    <script type="module" crossorigin src="/mini-dj/assets/index-1saE2-EB.js"></script>
+    <link rel="stylesheet" crossorigin href="/mini-dj/assets/index-D6ceVyNL.css">
   </head>
   <body>
     <h1 class="hidden">mini DJ, a pocket DJ deck</h1>
     <canvas id="deck" aria-hidden="true"></canvas>
     <div id="controls" class="hidden" role="group" aria-label="Deck controls"></div>
+    <button id="wait-open" type="button">Join the waitlist</button>
     <footer>
       <p id="guide" role="status">Loading</p>
       <div class="row">
@@ -58,6 +59,12 @@
           <tr><th scope="row">Crossfader</th><td>←</td><td>→</td></tr>
         </tbody>
       </table>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <dialog id="wait" aria-labelledby="wait-title">
+      <h2 id="wait-title" tabindex="-1" autofocus>Want a real mini DJ?</h2>
+      <p>It’s a concept for now. Leave your email and I’ll write to you if I get to make it.</p>
+      <div id="wait-form"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>
   </body>
