@@ -53,7 +53,7 @@ void main(){vec2 k=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 n=a.xyz*uRot;ve
 const SPOTFS = `#version 300 es
 precision highp float;in vec2 u,w;in vec3 v;out vec4 o;uniform vec3 uAl;const float HL=${HL.toFixed(3)};float sd(vec2 p){p.x-=clamp(p.x,-HL,HL);return length(p)-1.;}
 void main(){vec2 q=abs(u)*1.5;float m=length(max(q-.62,0.))/.8;float f=smoothstep(1.,.15,m);float d=sd(w);f*=1.-.55*smoothstep(-.17,-.10,d)*smoothstep(.02,-.05,d);o=vec4(v*f*uAl,0);}`;
-const SONG = window.SONG || { file: 'disco', bpm: 120, off: 0, first: 0, room: 0 }; // room: how much of it you hear through the wall while the light is off
+const SONG = window.SONG || { file: 'disco', bpm: 131, off: 0, first: 0, room: 0, len: 32 * 60 / 131 }; // room: how much of it you hear through the wall while the light is off
 export default {
   id: 'disco', title: 'Disco ball', kind: 'switch', sounds: ['roll', SONG.file, 'switch1', 'thud', 'tick2'],
   async make(E, A, Slide) {
@@ -61,10 +61,11 @@ export default {
     const TS = .118, d = []; const fr = x => x - Math.floor(x); for (let r = -12; r <= 12; r++) { const lat = r * TS, c = Math.max(Math.floor(2 * Math.PI * Math.cos(lat) / TS), 3); for (let k = 0; k < c; k++) { const lo = k / c * 2 * Math.PI, j = [rnd(-.04, .04), rnd(-.04, .04)]; let v = [Math.sin(lo) * Math.cos(lat) + Math.cos(lo) * j[0], Math.sin(lat) + j[1], Math.cos(lo) * Math.cos(lat) - Math.sin(lo) * j[0]]; const l = Math.hypot(...v); d.push(...v.map(x => x / l), rnd(.55, 1.2)); } }
     const n = d.length / 4, vao = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(0, 1); gl.bindVertexArray(E.vao);
     const S = new Slide(70, 12.5), wall = { uWallD: hex('#ebe5dc'), uWallN: hex('#6a6086') }; let ang = .4, spin = 0, N = 0, X = -HL, px = -HL, was = false;
-    const roll = A.loop('roll', { g: 0, lp: 900 }), mus = A.loop(SONG.file, { g: 0, lp: 180, q: .8, off: SONG.off }); let beat = -1, kick = 0, odd = 0;
+    const roll = A.loop('roll', { g: 0, lp: 900 }), start = off => A.loop(SONG.file, { g: 0, lp: 180, q: .8, off }); let mus = start(SONG.off), off = SONG.off, rest = true, beat = -1, kick = 0, odd = 0;
     return { S, get lum() { return 1 - N; },
       step(dt) {
-        X = S.step(dt); N += (ss(.30, .86, S.x) - N) * (1 - Math.exp(-dt * 9)); spin += ((N > .5 ? .42 : 0) - spin) * (1 - Math.exp(-dt * 1.6)); const bt = mus.pos() < 0 ? -1 : (mus.pos() + SONG.off - SONG.first) * SONG.bpm / 60; if (bt >= 0 || SONG.off) { kick = Math.exp(-(bt - Math.floor(bt)) * 3.4); odd = Math.abs(Math.floor(bt)) % 2; } S.night = N; ang += (X - px) / .90 + spin * (1 + 1.1 * kick) * dt; const sp = Math.abs(X - px) / dt; px = X;
+        X = S.step(dt); if (S.x < .01 && N < .01) rest = true; else if (rest && S.x > .03) { rest = false; if (SONG.len) { mus.stop(); off = SONG.len - 60 / SONG.bpm; mus = start(off); } } // start it so the big hit lands with the ball
+        N += (ss(.30, .86, S.x) - N) * (1 - Math.exp(-dt * 9)); spin += ((N > .5 ? .42 : 0) - spin) * (1 - Math.exp(-dt * 1.6)); const bt = mus.pos() < 0 ? -1 : (mus.pos() + off - SONG.first) * SONG.bpm / 60; if (bt >= 0 || off) { kick = Math.exp(-(bt - Math.floor(bt)) * 3.4); odd = Math.abs(Math.floor(bt)) % 2; } S.night = N; ang += (X - px) / .90 + spin * (1 + 1.1 * kick) * dt; const sp = Math.abs(X - px) / dt; px = X;
         roll.set({ g: clamp(sp / 5) * .75, rate: .75 + clamp(sp / 7) * .7, lp: 500 + sp * 260, pan: X * .3 }); if (S.hit > .35) { A.play('thud', { g: clamp(S.hit * .10, 0, .32), rate: 1.7, pan: X * .4 }); A.play('tick2', { g: clamp(S.hit * .035, 0, .12), rate: .8, pan: X * .4 }); }
         if ((N > .5) !== was) { was = N > .5; A.play('switch1', { g: .3, rate: was ? .9 : 1.1 }); }
         mus.set({ g: .02 * clamp(S.x * 9) + SONG.room * (1 - N) + .62 * N, lp: 160 + 60 * !!SONG.room + (SONG.room ? 17000 : 9000) * N ** 3 }, SONG.room ? .03 : .06);

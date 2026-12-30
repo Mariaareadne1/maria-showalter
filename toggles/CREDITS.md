@@ -23,6 +23,10 @@ From https://github.com/Robj1925/free-sfx-library:
 - lavender CC0 packs: rolling, switches, water, bubbles, paper, splash, some glass
 - Kenney: glass and wood impacts
 - jinglescript: soft thud, glass clink, and cloth for the moth's wings and the sliding orange; the peeling sound is made from the paper tears and that cloth
-- BB_2HTC samples: kick, clap and hat for the disco loop, and the underwater pad
+- BB_2HTC samples: kick, clap and hat for the disco track, and the underwater pad
 
-Made for this project: the disco loop and the lamp hum.
+The disco track is original, made for this project, and played with:
+- Violins, violas, trumpet, trombone and percussion: VSCO 2 Community Edition by Versilian Studios
+- Bass guitar: Black And Blue Basses by Karoryfer Samples
+
+Made for this project: the lamp hum.
