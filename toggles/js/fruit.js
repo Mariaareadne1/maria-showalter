@@ -53,7 +53,7 @@ void main(){vec3 N=normalize(vN);N.z=abs(N.z);vec3 V=vec3(0,0,1);float sh=shade(
  float shf=mix(sh,1.,trans*.18);vec3 day=al*(vec3(1.,.955,.89)*1.12*wrap*shf+sky)+al*al*trans*vec3(.42,.20,.05)*(.35+.65*shf);
  vec3 rf=room(rd,rough*9.);float sp=ggx(N,SUN,V,rough);day+=vec3(1.,.96,.9)*min(sp,6.)*max(nl,0.)*sh*.50*gls+rf*fr*gls*.9*ao;
  vec3 l=uLO+vec3(0,0,.1)-vP;float d2=dot(l,l);float self=kind>1.5?0.:1.;vec3 lit=HOT*uGlow*self*(max(dot(N,normalize(l))*.8+.2,0.)*1.25/(d2+.35))*(kind<.5?.8:1.);
- vec3 night=al*(vec3(.44,.42,.56)*(.17*ao+.52*max(nl,0.)*sh)+lit)+vec3(.55,.68,1.)*(min(sp,5.)*max(nl,0.)*sh*.10*gls+dot(rf,vec3(.33))*fr*gls*.10)+em;
+ vec3 night=al*(vec3(.62,.54,.62)*(.19*ao+.62*max(nl,0.)*sh)+lit)+vec3(.55,.68,1.)*(min(sp,5.)*max(nl,0.)*sh*.10*gls+dot(rf,vec3(.33))*fr*gls*.10)+em;
  day+=em*mix(.42,.17,step(1.5,kind)*vM.x)+al*lit*.10;o=vec4(mix(day,night,uN),1);}`;
 
 export class Orange {

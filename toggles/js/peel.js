@@ -3,7 +3,7 @@ import { Orange } from './fruit.js';
 export default {
   id: 'peel', title: 'Orange peel', kind: 'switch', aria: 'Orange peel, light mode', sounds: ['peel', 'roll', 'thud', 'wood1', 'switch1', 'hum'],
   async make(E, A, Slide) {
-    const F = new Orange(E), room = await E.image('assets/room.webp', { repeat: true }), S = new Slide(30, 9.2), wall = { uWallD: hex('#cfe0d2'), uWallN: hex('#4d6a68') };
+    const F = new Orange(E), room = await E.image('assets/room.webp', { repeat: true }), S = new Slide(14, 7), wall = { uWallD: hex('#cfe0d2'), uWallN: hex('#4d6a68') };
     let X = -HL, px = X, pv = 0, N = 1, glow = 0, gv = 0, wob = 0, wv = 0, was = false; const roll = A.loop('roll', { g: 0, lp: 620, rate: .7 }), rip = A.loop('peel', { g: 0, lp: 5200 }), hum = A.loop('hum', { g: 0, lp: 420 });
     return { S, get lum() { return 1 - N; },
       step(dt) { X = S.step(dt); const v = (X - px) / dt, sp = Math.abs(v); px = X; wv += (-wob * 160 - wv * 7 + (v - pv) * 14) * dt; wob += wv * dt; pv = v;
