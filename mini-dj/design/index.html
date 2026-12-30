@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Design your own mini DJ</title>
+    <meta name="description" content="Pick a shape, pick a look and play it. Then share the pocket DJ deck you made." />
+    <meta name="theme-color" content="#3b1626" />
+    <link rel="canonical" href="https://mariashowalter.com/mini-dj/design/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Design your own mini DJ" />
+    <meta property="og:description" content="Pick a shape, pick a look and play it. Then share the pocket DJ deck you made." />
+    <meta property="og:url" content="https://mariashowalter.com/mini-dj/design/" />
+    <meta property="og:image" content="https://mariashowalter.com/mini-dj/design/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Six mini DJ decks in different shapes and colors, each with a light teal dot" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/mini-dj/assets/index-C0Q9nBkN.js"></script>
+    <link rel="modulepreload" crossorigin href="/mini-dj/assets/inter-tight-C0kMx0aA.js">
+    <link rel="modulepreload" crossorigin href="/mini-dj/assets/three.module-nvY7TeNC.js">
+    <link rel="stylesheet" crossorigin href="/mini-dj/assets/inter-tight-D9cMd_MT.css">
+    <link rel="stylesheet" crossorigin href="/mini-dj/assets/index-Xco8PzHt.css">
+  </head>
+  <body>
+    <section class="stage">
+      <canvas id="deck" aria-label="Your mini DJ in 3D. Drag a wheel to scratch, or drag the background to turn the deck."></canvas>
+      <header>
+        <h1>Design your own mini DJ</h1>
+        <div class="buttons">
+          <button id="swap" type="button" hidden>Wheel: A</button>
+          <button id="play" type="button">Play it</button>
+        </div>
+      </header>
+      <p id="wait" role="status"></p>
+      <div id="caption">
+        <p id="name" aria-live="polite"></p>
+        <p id="note"></p>
+      </div>
+    </section>
+
+    <main>
+      <fieldset>
+        <legend>Shape</legend>
+        <div id="shapes" class="tiles"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Look</legend>
+        <div id="looks" class="dots"></div>
+      </fieldset>
+      <fieldset>
+        <legend>One color</legend>
+        <div id="colors" class="dots"></div>
+      </fieldset>
+      <details>
+        <summary>Change one part</summary>
+        <div id="parts" class="chips" role="group" aria-label="Part"></div>
+        <div class="paints">
+          <div id="paints" role="group" aria-label="Color"></div>
+          <label class="custom"><input id="custom" type="color" /><span>Any color</span></label>
+        </div>
+        <div id="materials" class="chips" role="group" aria-label="Material"></div>
+        <button id="reset" type="button" class="plain" hidden>Undo my changes</button>
+      </details>
+      <p class="promise">The teal dot stays on every one. That’s how you know it’s a mini DJ.</p>
+      <div class="actions">
+        <button id="open-share" type="button" class="main">Share it</button>
+        <button id="surprise" type="button">Surprise me</button>
+      </div>
+      <footer>
+        <p>mini DJ is a concept and hasn’t been made yet. By <a href="https://mariashowalter.com/">Maria Showalter</a>, built with Claude.</p>
+        <p><a href="../">Play the original</a></p>
+      </footer>
+    </main>
+
+    <dialog id="share" aria-labelledby="share-name">
+      <img alt="" width="1600" height="1200" />
+      <h2 id="share-name"></h2>
+      <input id="link" type="text" readonly aria-label="Link to this design" />
+      <div class="actions">
+        <button id="copy" type="button" class="main" autofocus>Copy link</button>
+        <button id="save" type="button">Save picture</button>
+        <button id="send" type="button">Send</button>
+      </div>
+      <form method="dialog"><button class="plain">Close</button></form>
+    </dialog>
+  </body>
+</html>
