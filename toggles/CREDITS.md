@@ -22,7 +22,7 @@ Freesound recordings, by way of ESC-50:
 From https://github.com/Robj1925/free-sfx-library:
 - lavender CC0 packs: rolling, switches, water, bubbles, paper, splash, some glass
 - Kenney: glass and wood impacts
-- jinglescript: soft thud, glass clink, and cloth for the moth's wings and the sliding orange
+- jinglescript: soft thud, glass clink, and cloth for the moth's wings and the sliding orange; the peeling sound is made from the paper tears and that cloth
 - BB_2HTC samples: kick, clap and hat for the disco loop, and the underwater pad
 
 Made for this project: the disco loop and the lamp hum.
