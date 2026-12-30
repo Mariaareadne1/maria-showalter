@@ -90,7 +90,8 @@ if(so<0.)a=smoothstep(1.,.2,d);else if(asp>.5)a*=mix(1.,smoothstep(-asp,asp*.8,u
     const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i), nm = a.name.replace('[0]', ''); u[nm] = { l: gl.getUniformLocation(p, a.name), t: a.type, n: a.size }; }
     return { p, u };
   }
-  scene(fs) { return this.prog(VS, COMMON + PANEL + fs); }
+  // slot: [half length, radius, wall width, depth] carves a different slot
+  scene(fs, slot) { let a = COMMON, b = PANEL; if (slot) { const [h, r, w, d] = slot.map(v => v.toFixed(3)); a = a.replace(/HL=[\d.]+/, 'HL=' + h); b = b.replace('D=.52, W=.17', `D=${d}, W=${w}`).replace('length(p)-1.;', `length(p)-${r};`); } return this.prog(VS, a + b + fs); }
   use(P, vals = {}) {
     const gl = this.gl; gl.useProgram(P.p); let unit = 0;
     const all = { uRes: this.size, uPx: this.px, uC: this.ctr, ...vals };
